@@ -1,0 +1,163 @@
+\section{The verification program}\label{app:programs}
+The program \texttt{capacity\_check.py} checks finite instances of facts used in the proofs; it is in the folder \texttt{programs/} of the archive, \href{https://doi.org/10.5281/zenodo.25026521}{doi:10.5281/zenodo.25026521}. It needs Python~3.8 or later and no other packages. Run \mbox{\texttt{python -I -B capacity\_check.py}} in that folder; it takes about two minutes. Most checks compare two implementations, engines~A and~B, by assertion, and the program stops with an error if a check fails. The comparisons are of four kinds, and the list below says which applies: two computations of the same exact quantity; a construction and a separate validator; an exact value against an upper bound; or one exhaustive enumeration. The two implementations of a check share the model's inputs (the chains, the codes and the layouts), so they guard against coding errors, not against errors in these inputs. Arithmetic is exact, in integers and fractions, except in the places marked \emph{floating point} below; the floating-point numbers printed are marked ``float''. Random instances come from a fixed seed. The checks concern small instances: they test finite inequalities used in the proofs, not the asymptotic statements.
+\begin{enumerate}[label=\arabic*.,leftmargin=1.7em]
+\item \emph{Rank bound} (Lemma~\ref{lem:rank}). For random channels whose rows lie in a span of dimension at most four, on the boundary of positivity, engine~A computes $\|M\|_{\mathrm F}^2=\sum p_xV(x,y)^2/u_y$ and engine~B the trace of the backward channel $B(x,x')=\sum_yV(x,y)p_{x'}V(x',y)/u_y$; both are exact and must agree, and both are compared with the exact rank. Engine~B also checks that $B$ is stochastic and that $\tr B^2\le\tr B$; its spectrum lies in $[0,1]$ because it is stochastic and similar to the positive semidefinite matrix $MM^{\top}$, not because of this trace test. The mutual information and the capacity, by a finite number of Blahut--Arimoto iterations, are compared with $\log\rank V$ in floating point. The signed truncation of Remark~\ref{rem:signed} is computed exactly from the matrices and from the entries written out.
+\item \emph{Comparison} (Lemma~\ref{lem:comparison}). On the two-site chain of Remark~\ref{rem:nonnormal}, a reversible site-dependent heat-bath PCA on a ring of six sites, an irreversible two-input voter on a ring of six sites, and the soft north-east-centre voter of Section~\ref{sec:statements} on the $2\times3$ torus, the stationary law is computed by an exact linear solve (A) and from its closed form (B), and reversibility is tested exactly. The quadratic form of $(I-K^*K)-\theta(I-G)$ is built from the operators (A) and from conditional variances (B); the two constructions share the matrix $K^{\top}\Pi K$ and differ in the heat-bath part. Its positive semidefiniteness is decided by exact symmetric elimination. These are finite examples of the comparison, not a test of its proof. The common-coin chain of Remark~\ref{rem:coin} fails the test, and the singular values of Remark~\ref{rem:nonnormal} are computed in a character basis (A) and as the roots, with multiplicities, of ${\det(K^{\top}\Pi K-s\Pi)}$~(B).
+\item \emph{Cells and slow modes} (Lemmas~\ref{lem:markov}--\ref{lem:count}). On the two rings at two temperatures each, with a skeleton and cells as in Lemma~\ref{lem:partition}, the program checks the Markov factorization, computes the exact canonical-path constant $v\theta^{-1}R$ of every cell and skeleton word with $R$ the largest splice ratio, and checks the cell inequality of Lemma~\ref{lem:canonical} and the skeleton inequality of Lemma~\ref{lem:skeleton} (with this constant in place of $\ell^d\theta^{-1}e^{a\ell^{d-1}}$) as exact semidefiniteness tests; these are single exact computations. The constant printed as the best dyadic constant in the skeleton inequality is the lower end of a bracket: starting from a power of two chosen with a floating-point logarithm, the program doubles while the inequality holds and then halves the bracket eight times, each step an exact test; it is not an optimum over all dyadic numbers. The program then counts the eigenvalues of $I-G$ and the singular values of $K$ beyond the resulting thresholds by Sylvester's law of inertia, with symmetric elimination (A) and with the signs of leading principal minors after a random congruence (B), applied to the same exact matrices, and checks each count against $q^{|\Sk|}$. These small chains check the chain of inequalities, not the scaling.
+\item \emph{Geometry} (Lemmas~\ref{lem:partition} and~\ref{lem:band}). On eight two- and three-dimensional tori with cut and uncut axes, the program builds the skeleton and the cells and checks $|\Sk|\le2jbn/\ell$ with $|\Sk|$ counted site by site (A) and by a closed form (B). The sides, the separation of the cells and the crossing property of the bands are checked by direct enumeration over all pairs of sites, for every prefix of every sweep; the band sizes are computed site by site (A) and slice by slice (B).
+\item \emph{Static sweep} (Lemma~\ref{lem:sweepcode} and Remark~\ref{rem:repeated}). For three random local codes and a plaquette code on the $2\times8$ torus, engine~A computes all pairwise barriers exactly by adding words in order of energy with a union--find structure, and engine~B runs the cell sweep of Lemma~\ref{lem:sweepcode} for every pair of codewords that agree on the skeleton; the program checks that the exact barrier is at most the height of the sweep, an upper bound, which is at most $6b\Delta\ell^{D-1}$. The two engines are not two computations of the same quantity. The program also asserts the inequality of Theorem~\ref{thm:D} for each of these codes, without printing it. For the repeated equality checks of Remark~\ref{rem:repeated} it confirms $E=M_0$.
+\item \emph{Construction} (Section~\ref{sec:construction}). The gadget identity of Lemma~\ref{lem:gadget} by enumeration (A) and by a parity recursion (B) against the closed form, exhaustively in the signs for $m\le8$ and on three random sign patterns for $9\le m\le12$. The unique-neighbour and shell counting of Lemmas~\ref{lem:outer} and~\ref{lem:shell}, by one exhaustive integer enumeration for $s\le60$. The union-bound terms of Lemma~\ref{lem:outer}, in exact integers with the constant $297/2$ in place of $e^5$ (A) and in floating point by log-gamma with $e^5$ itself (B); the inequality $e^5<297/2$ is checked exactly from a rational upper bound for $e$. The mesh routing of Lemma~\ref{lem:routing} by a builder (A) and a separate validator (B) of endpoints, unit steps and congestion, which also reports path lengths, for every permutation when $p=1$ and $h\le6$, where the length bound $2h+1$ is asserted, and for random permutations when $p=2,3$, where the longest path is reported. The overlay of twelve perfect matchings of a random $(6,12)$ incidence graph, with every incidence routed once. The strip embedding of Lemma~\ref{lem:embedding} in dimension three, on small instances with the dilation factor $\zeta=4w$, which the output prints as \texttt{A}: bond range one, even lengths, the colour of the midpoints, and one site for the six source midpoints of each variable and one site for the twelve terminal midpoints of each check (the terminal registers at that site remain separate). These finite checks do not test the percolation estimates of Lemmas~\ref{lem:strip} and~\ref{lem:transmission}, the shell probability of Lemma~\ref{lem:shell} or the lifetime in Theorem~\ref{thm:B}.
+\end{enumerate}
+\medskip
+\enlargethispage{-106pt}%
+The program does not test Lemma~\ref{lem:continuity}, Section~\ref{sec:quantum}, the probabilistic estimates of Section~\ref{sec:construction} or the chain of constants in the proof of Theorem~\ref{thm:A}; these, and everything else, are proved in the text. The complete output of the program follows.\par
+\medskip
+{\scriptsize
+\begin{verbatim}
+Finite checks for the separator-bound paper
+========================================================================
+[1] Rank lemma: I(X;Y) <= log ||M||_F^2 <= log rank V
+    random channels with rows on the boundary of positivity: 24
+    ranks: 1: 1, 2: 7, 3: 8, 4: 8
+    ||M||_F^2 (engine A) = trace of the backward channel (engine B): yes (all cases)
+    backward channel stochastic with spectrum in [0,1] (tr B^2 <= tr B): yes (all cases)
+    ||M||_F^2 <= rank V exactly: yes (all cases)
+    float: max over cases of I(X;Y) - log rank V = 0.0000
+    float: max over cases of capacity - log rank V = 0.0000 (Blahut-Arimoto)
+    signed truncation: channel entry (1,2) = 1/24; after dropping the last singular direction = -1/24
+
+[2] Comparison I - K*K >= theta (I - G) on small exact chains
+    nonnormal pair: states 4, floor theta = 1/8
+        stationary law: linear solve (A) = closed form (B): yes; reversible: no
+        form A = form B: yes; positive semidefinite: yes (3 positive, 1 zero, 0 negative eigenvalues)
+    reversible ring of 6: states 64, floor theta = 16/241
+        stationary law: linear solve (A) = closed form (B): yes; reversible: yes
+        form A = form B: yes; positive semidefinite: yes (63 positive, 1 zero, 0 negative eigenvalues)
+    voter ring of 6, irreversible: states 64, floor theta = 1/17
+        stationary law: linear solve (A) = closed form (B): yes; reversible: no
+        form A = form B: yes; positive semidefinite: yes (63 positive, 1 zero, 0 negative eigenvalues)
+    soft NEC on the 2 x 3 torus, irreversible: states 64, floor theta = 1/65
+        stationary law: linear solve (A) = closed form (B): yes; reversible: no
+        form A = form B: yes; positive semidefinite: yes (63 positive, 1 zero, 0 negative eigenvalues)
+    common fair coin (both spins flip or neither): one-site write probabilities 1/2: yes;
+        the form at f = x1 x2 is -1/2 < 0: the comparison fails (A: inertia; B: direct evaluation)
+    nonnormal pair (u, v) = (3/4, 1/4): squared mean-zero singular values
+        step 1: 9/16, 1/16, 9/256; step 2: 9/256, 9/256, 81/65536
+        characters (A) = kernels of K^T Pi K - s Pi with multiplicities (B): yes
+        second singular value: step 1 1/4, step 2 3/16 > 1/16 = (step 1)^2
+
+[3] Cell Poincare constants, the skeleton bound and slow singular values
+    reversible ring, warm: |S| = 4, cells [[2], [5]], floor theta = 16/241
+        Markov factorization given the skeleton: yes; cell Poincare inequalities (exact): yes
+        float: log10 of the worst cell constant P = 0.67
+        skeleton-orthogonal inequality with the constant 1/P (exact): yes
+        best dyadic constant c in sum_{i not in S} E Var_i f >= c ||f - E[f|X_S]||^2: c = 1
+        counts, engine A (LDL) = engine B (Jacobi), each <= q^|S| = 16:
+          eigenvalues of I - G below c/n: 3; singular values of K with s^2 > 1 - theta c/n: 1;
+          singular values of K with s^2 > 1 - theta/(nP): 1
+    reversible ring, cold: |S| = 4, cells [[2], [5]], floor theta = 1/226
+        Markov factorization given the skeleton: yes; cell Poincare inequalities (exact): yes
+        float: log10 of the worst cell constant P = 1.69
+        skeleton-orthogonal inequality with the constant 1/P (exact): yes
+        best dyadic constant c in sum_{i not in S} E Var_i f >= c ||f - E[f|X_S]||^2: c = 1
+        counts, engine A (LDL) = engine B (Jacobi), each <= q^|S| = 16:
+          eigenvalues of I - G below c/n: 4; singular values of K with s^2 > 1 - theta c/n: 1;
+          singular values of K with s^2 > 1 - theta/(nP): 1
+    voter ring, warm: |S| = 2, cells [[1, 2], [4, 5]], floor theta = 1/17
+        Markov factorization given the skeleton: yes; cell Poincare inequalities (exact): yes
+        float: log10 of the worst cell constant P = 1.70
+        skeleton-orthogonal inequality with the constant 1/P (exact): yes
+        best dyadic constant c in sum_{i not in S} E Var_i f >= c ||f - E[f|X_S]||^2: c = 87/128
+        counts, engine A (LDL) = engine B (Jacobi), each <= q^|S| = 4:
+          eigenvalues of I - G below c/n: 2; singular values of K with s^2 > 1 - theta c/n: 1;
+          singular values of K with s^2 > 1 - theta/(nP): 1
+    voter ring, cold: |S| = 2, cells [[1, 2], [4, 5]], floor theta = 1/626
+        Markov factorization given the skeleton: yes; cell Poincare inequalities (exact): yes
+        float: log10 of the worst cell constant P = 4.69
+        skeleton-orthogonal inequality with the constant 1/P (exact): yes
+        best dyadic constant c in sum_{i not in S} E Var_i f >= c ||f - E[f|X_S]||^2: c = 259/512
+        counts, engine A (LDL) = engine B (Jacobi), each <= q^|S| = 4:
+          eigenvalues of I - G below c/n: 3; singular values of K with s^2 > 1 - theta c/n: 1;
+          singular values of K with s^2 > 1 - theta/(nP): 1
+
+[4] Cell and band geometry (Lemmas on the skeleton and on sweeps)
+    torus 12x12, b = 1, l = 4: |S| = 63 <= 2dbn/l = 144; cells 9, sides <= l, separation > b: yes;
+        every crossing pair meets the two sweep bands: yes; largest band 9 <= 6 b l^(d-1) = 24
+    torus 12x9, b = 2, l = 5: |S| = 78 <= 2dbn/l = 864/5; cells 4, sides <= l, separation > b: yes;
+        every crossing pair meets the two sweep bands: yes; largest band 9 <= 6 b l^(d-1) = 60
+    torus 10x7, b = 1, l = 3: |S| = 46 <= 2dbn/l = 280/3; cells 6, sides <= l, separation > b: yes;
+        every crossing pair meets the two sweep bands: yes; largest band 4 <= 6 b l^(d-1) = 18
+    torus 7x12, b = 2, l = 8: |S| = 28 <= 2dbn/l = 84; cells 2, sides <= l, separation > b: yes;
+        every crossing pair meets the two sweep bands: yes; largest band 42 <= 6 b l^(d-1) = 96
+    torus 11x9, b = 2, l = 5: |S| = 69 <= 2dbn/l = 792/5; cells 4, sides <= l, separation > b: yes;
+        every crossing pair meets the two sweep bands: yes; largest band 9 <= 6 b l^(d-1) = 60
+    torus 6x6x6, b = 1, l = 3: |S| = 152 <= 2dbn/l = 432; cells 8, sides <= l, separation > b: yes;
+        every crossing pair meets the two sweep bands: yes; largest band 8 <= 6 b l^(d-1) = 54
+    torus 7x5x6, b = 1, l = 4: |S| = 150 <= 2dbn/l = 315; cells 4, sides <= l, separation > b: yes;
+        every crossing pair meets the two sweep bands: yes; largest band 27 <= 6 b l^(d-1) = 96
+    torus 6x6x4, b = 2, l = 5: |S| = 108 <= 2dbn/l = 1728/5; cells 1, sides <= l, separation > b: yes;
+        every crossing pair meets the two sweep bands: yes; largest band 36 <= 6 b l^(d-1) = 300
+
+[5] Static sweep below the energy barrier (local codes on the 2 x 8 torus, b = 1)
+    random local code 1: k = 7, energy barrier E = 1, incidence Delta = 3
+        l = 3, |S| = 6, cells: 3; 192 pairs agree on S; union-find barrier (A) <= sweep height (B)
+            <= 6 b Delta l^(D-1) = 54: yes (highest sweep 3)
+        l = 8, |S| = 0, cells: 1; 8128 pairs agree on S; union-find barrier (A) <= sweep height (B)
+            <= 6 b Delta l^(D-1) = 144: yes (highest sweep 8)
+    random local code 2: k = 7, energy barrier E = 1, incidence Delta = 4
+        l = 3, |S| = 6, cells: 3; 192 pairs agree on S; union-find barrier (A) <= sweep height (B)
+            <= 6 b Delta l^(D-1) = 72: yes (highest sweep 5)
+        l = 8, |S| = 0, cells: 1; 8128 pairs agree on S; union-find barrier (A) <= sweep height (B)
+            <= 6 b Delta l^(D-1) = 192: yes (highest sweep 9)
+    random local code 3: k = 8, energy barrier E = 1, incidence Delta = 4
+        l = 3, |S| = 6, cells: 3; 896 pairs agree on S; union-find barrier (A) <= sweep height (B)
+            <= 6 b Delta l^(D-1) = 72: yes (highest sweep 1)
+        l = 8, |S| = 0, cells: 1; 32640 pairs agree on S; union-find barrier (A) <= sweep height (B)
+            <= 6 b Delta l^(D-1) = 192: yes (highest sweep 6)
+    ladder plaquette code: k = 9, energy barrier E = 2, incidence Delta = 2
+        l = 3, |S| = 6, cells: 3; 7936 pairs agree on S; union-find barrier (A) <= sweep height (B)
+            <= 6 b Delta l^(D-1) = 36: yes (highest sweep 2)
+        l = 8, |S| = 0, cells: 1; 130816 pairs agree on S; union-find barrier (A) <= sweep height (B)
+            <= 6 b Delta l^(D-1) = 96: yes (highest sweep 8)
+    equality check repeated M0 times on each of two adjacent pairs: k = 2, Delta = M0,
+        barrier for M0 = 1..6 (union-find = M0): [1, 2, 3, 4, 5, 6]
+
+[6] Shell and routing arithmetic of the construction
+    parity gadget: weight of even assignments = ((2cosh J)^m + (prod s)(2sinh J)^m)/2 for m = 2..12,
+        e^J in {2, 3, 7/2}: enumeration (A) = recursion (B) = closed form in 1560 cases: yes
+        odd-parity weight ratio = (1 - tanh^m J)/(1 + tanh^m J): yes
+    more than 4s distinct neighbours of s variables (6s stubs) force more than 2s unique neighbours,
+        and fewer than s/6 bad variables leave more than s odd checks (s <= 60, exhaustive): yes
+    union-bound term C(N,s) C(N/2,4s) (8s/N)^(6s) <= (64 c s/N)^s for N in {200, 2000, 20000}
+        and s <= min(N/8, 60): c = 297/2 > e^5 in exact integers (A), c = e^5 by log-gamma (B): yes
+    mesh routing p = 1, all 873 permutations with h <= 6: vertical edges <= 2 paths, horizontal <= 1,
+        vertices <= 3, length <= 2h + 1, height H = h + 1 (builder A, verifier B): yes
+    mesh routing p = 2, h = 2, 4 random permutations: H = (2^p - 1)(h + 1) = 9;
+        edge/vertex congestion 2/2; longest path 11
+    mesh routing p = 2, h = 4, 4 random permutations: H = (2^p - 1)(h + 1) = 15;
+        edge/vertex congestion 2/3; longest path 22
+    mesh routing p = 2, h = 6, 4 random permutations: H = (2^p - 1)(h + 1) = 21;
+        edge/vertex congestion 2/3; longest path 31
+    mesh routing p = 3, h = 2, 2 random permutations: H = (2^p - 1)(h + 1) = 21;
+        edge/vertex congestion 2/2; longest path 25
+    mesh routing p = 3, h = 4, 2 random permutations: H = (2^p - 1)(h + 1) = 35;
+        edge/vertex congestion 2/3; longest path 48
+    Tanner overlay p = 2, h = 2 (N = 4): 12 matchings, every incidence routed once: yes
+        edge/vertex congestion 14/14
+        strips in d = 3 (w = 2, A = 8): bond range 1, even lengths, midpoints in one colour,
+        one reference site per variable and one terminal site per check: yes; registers per site <= 14
+        strips in d = 3 (w = 4, A = 16): bond range 1, even lengths, midpoints in one colour,
+        one reference site per variable and one terminal site per check: yes; registers per site <= 14
+    Tanner overlay p = 2, h = 4 (N = 16): 12 matchings, every incidence routed once: yes
+        edge/vertex congestion 21/24
+        strips in d = 3 (w = 2, A = 8): bond range 1, even lengths, midpoints in one colour,
+        one reference site per variable and one terminal site per check: yes; registers per site <= 24
+        strips in d = 3 (w = 4, A = 16): bond range 1, even lengths, midpoints in one colour,
+        one reference site per variable and one terminal site per check: yes; registers per site <= 24
+    Tanner overlay p = 3, h = 2 (N = 8): 12 matchings, every incidence routed once: yes
+        edge/vertex congestion 21/21
+
+========================================================================
+All checks passed.
+\end{verbatim}
+}

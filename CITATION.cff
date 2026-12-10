@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: |-
+  Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
+title: "How much can local noisy matter remember? A separator bound for classical and quantum memories"
+version: 1.0.0
+doi: "10.5281/zenodo.25026521"
+date-released: '2026-12-09'
+license: CC-BY-4.0
+authors:
+  - family-names: Douglas
+    given-names: Seth
+    orcid: https://orcid.org/0009-0007-4708-3252
+  - family-names: Mghirbi
+    given-names: Nidhal
+    orcid: https://orcid.org/0009-0005-6534-1118
+keywords: ["information storage", "probabilistic cellular automata", "stochastic Ising model", "self-correcting memory", "energy barrier", "Davies generator", "metastability", "information capacity"]
+abstract: "How many bits can a noisy local medium keep for a time T? Goldfeld, Bresler and Polyanskiy posed this for the two-dimensional stochastic Ising model, where their positive-temperature converse concerns Gibbs-distributed inputs at low temperature. We study local dynamics on the n-site d-dimensional torus, d ≥ 2, whose stationary law is a finite-range Gibbs law: synchronous probabilistic cellular automata, reversible or not, that write the sites independently with probabilities bounded below, and the heat-bath dynamics of such laws, among them the stochastic Ising model at every positive temperature. With any encoder and any reader of the whole configuration, at most Cn/(log T)^(1/(d-1)) bits survive to time T, each with error at most 1/3, once log T ≥ C log n; on a cube of side L no bit survives at that error once log T ≥ CL^(d-1), so the longest lifetimes allow at most boundary-many bits. The same bound, up to an error exponentially small in n, holds for max I(X_0;X_T): for the stochastic Ising model it is an upper bound, for all inputs, on the information capacity they asked about. The proof counts slow directions: given the word on a skeleton of cell walls at spacing (log T)^(1/(d-1)), every cell has a relaxation time exponential in its surface, below T. In the class, tiled copies of an expander parity code routed through low-temperature Ising strips attain the bound up to a factor (log log T)^d for C log n ≤ log T ≤ cL^(d-1)/log^(d-1) L. The same separator bounds the qubits kept by commuting Hamiltonians under complete Davies baths, and gives k(E/Δ)^(1/(D-1)) = O(n) for classical local codes with energy barrier E and at most Δ checks per site: the classical case of a question of Lin, Wills and Hsieh, whose codes attain it. Read as a count of distinguishable long-lived states, the bound is a one-sided inequality of Adam–Gibbs type between configurational entropy and relaxation time."

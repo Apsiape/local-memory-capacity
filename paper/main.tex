@@ -1,0 +1,104 @@
+\pdfoutput=1
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,accents}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype,array,booktabs,enumitem,xcolor,multicol}
+\usepackage{cite}
+\renewcommand{\citemid}{,\nobreakspace}
+\renewcommand{\citepunct}{,\penalty500\ }
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,decorations.pathreplacing}
+\usepackage[font=small,labelfont=bf,margin=1.5em,singlelinecheck=false]{caption}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\usepackage[unicode,hypertexnames=false,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter
+\def\th@remark{\thm@headfont{\itshape}\normalfont\thm@preskip\topsep\thm@postskip\thm@preskip}
+\makeatother
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\Sk}{S}
+\newcommand{\I}{I}
+\numberwithin{equation}{section}
+\setlist{nosep,leftmargin=1.7em}
+\SetEnumitemKey{thm}{leftmargin=2.1em,labelwidth=1.65em,labelsep=.45em}
+\setcounter{tocdepth}{1}
+\makeatletter
+\newif\if@tocunnumbered
+\newcommand*\tocunnumbered{\global\@tocunnumberedtrue}
+\renewcommand*\l@section[2]{\addvspace{.15em}\@dottedtocline{1}{0pt}{1.9em}{\if@tocunnumbered\hspace*{1.9em}\fi\bfseries #1}{\bfseries #2}\global\@tocunnumberedfalse}
+\renewcommand\tableofcontents{\@starttoc{toc}}
+\renewcommand\@tocrmarg{2.55em plus 1fil}
+\makeatother
+\newcommand{\Prev}{{\accentset{\leftarrow}{\mathsf P}}}
+\hyphenation{Theorem Theorems Definition Corollary Proposition Section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\hypersetup{pdftitle={How much can local noisy matter remember? A separator bound for classical and quantum memories},pdfauthor={Seth Douglas and Nidhal Mghirbi},pdfkeywords={information storage, probabilistic cellular automata, stochastic Ising model, self-correcting memory, energy barrier, Davies generator, metastability}}
+\title{\vspace{-1cm}\LARGE How much can local noisy matter remember?\\[.3em]\small A separator bound for classical and quantum memories}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vskip-\lastskip\vskip.25em
+\begin{abstract}
+\input{abstract-text}
+\end{abstract}
+\medskip
+{\small\setlength{\leftskip}{\leftmargini}\setlength{\rightskip}{\leftmargini}
+\noindent The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work; the authors take responsibility for every claim (see ``How this work was done''). Archive and programs: \href{https://doi.org/10.5281/zenodo.25026521}{doi:10.5281/zenodo.25026521}. Theorems~A--D were first deposited there on \mbox{9~December 2026}.\par
+\smallskip
+\setbox0=\hbox{\textit{2020 MSC}\quad}%
+\noindent\hangindent=\wd0\hangafter=1\hbox to\wd0{\textit{Keywords}\hfil}information storage, probabilistic cellular automata, stochastic Ising model, self-correcting memory, energy barrier, Davies generator, metastability\par
+\noindent\hbox to\wd0{\textit{2020 MSC}\hfil}60K35, 82C20, 94A40, 94B65, 81P45\par}
+\bigskip
+{\small\hypersetup{linkcolor=black}\setlength{\columnsep}{2em}\setlength{\multicolsep}{4pt plus 2pt}%
+\noindent{\normalsize\bfseries Contents}\par\nobreak\smallskip
+\begin{multicols}{2}\tableofcontents\end{multicols}}
+\clearpage
+\input{introduction}
+\input{statements}
+\input{geometry}
+\input{proofa}
+\input{codes}
+\input{construction}
+\input{quantum}
+\input{rent}
+\input{discussion}
+\appendix
+\input{programs}
+\input{references}
+\end{document}

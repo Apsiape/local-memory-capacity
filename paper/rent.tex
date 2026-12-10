@@ -1,0 +1,90 @@
+\section[Beyond the Gibbs class:\texorpdfstring{\protect\newline}{ }proof of Proposition~\ref*{prop:rent}]{Beyond the Gibbs class: proof of Proposition~\ref*{prop:rent}}\label{sec:rent}
+Throughout this section $R\ge0$ is an integer, ${\mathcal N=[-R,R]^d\cap\Z^d}$, and
+\[
+ K(x,y)=\prod_{i\in V}k(y_i\mid x_{i+\mathcal N})
+\]
+is translation invariant, with floor $\theta$, on a torus $V$ with $n$ sites whose periods are all at least $4R+1$. Write $\nu=|\mathcal N|=(2R+1)^d$ and $\mathsf M=|\mathcal N+\mathcal N|=(4R+1)^d$; by the condition on the periods, $z+\mathcal N$ and $z+\mathcal N+\mathcal N$ consist of $\nu$ and $\mathsf M$ distinct sites for every $z$. The idea of the proof is a dichotomy. Either the local rule is close to a reversible rule of the same range, whose stationary law is a local Gibbs law; then the robust memory also works for that rule and Theorem~\ref{thm:A} applies. Or it is far from every such rule; then every step after the initial one produces entropy in proportion to the volume, whatever the initial law.
+
+\subsection{Path charges}
+For an initial law $\mu_0$ let $\mu_t=\mu_0K^t$, $F_t(x,y)=\mu_t(x)K(x,y)$ and $B_t(x,y)=\mu_{t+1}(y)K(y,x)$; both are probability laws on pairs of frames.
+
+\begin{lemma}[Path identities]\label{lem:pathid}
+The charges \eqref{eq:charges} satisfy
+\[
+ L_T=S_T+D(\mu_T\Vert\mu_0)\quad\text{and}\quad S_T=\sum_{t<T}s_t\quad\text{with}\quad s_t=D(F_t\Vert B_t).
+\]
+\end{lemma}
+
+\begin{proof}
+Along a path $x_0,\dots,x_T$ the log-likelihood ratio of the forward law against the reversed law started from $\mu_T$ is $\log\mu_0(x_0)-\log\mu_T(x_T)+\sum_{t<T}\log[K(x_t,x_{t+1})/K(x_{t+1},x_t)]$. Its mean is $H(\mu_T)-H(\mu_0)+\sum_{t<T}\E\log[K(X_t,X_{t+1})/K(X_{t+1},X_t)]$, which telescopes into $\sum_ts_t$, since $s_t=\E\log\mu_t(X_t)-\E\log\mu_{t+1}(X_{t+1})+\E\log[K(X_t,X_{t+1})/K(X_{t+1},X_t)]$. Against the reversed law started from $\mu_0$ the endpoint term is $\log\mu_0(x_0)-\log\mu_0(x_T)$, whose mean exceeds that of the previous one by $D(\mu_T\Vert\mu_0)$, in the extended reals.
+\end{proof}
+
+\subsection{The rent lemma}
+Let $\varphi(a,x_{\mathcal N})=\log k(a\mid x_{\mathcal N})-q^{-1}\sum_{a'}\log k(a'\mid x_{\mathcal N})$ be the log-row centred in the output letter, and use the normalized $L^2$ norm over the $q^{\nu+1}$ equally weighted local words $(a,x_{\mathcal N})$. Let $\mathcal S$ be the subspace of functions $u(a)+\sum_{j\in\mathcal N}J_j(a,x_j)$ with $J_j(a,a')=J_{-j}(a',a)$, where $u$ and each $J_j$ have zero sums in each argument; these are the centred log-rows of the reversible rules of range $R$. Put
+\[
+ D_K=\|\varphi-\Pi_{\mathcal S}\varphi\|_2,\qquad\kappa=\frac{(q\theta)^{\nu+\mathsf M}}{4\nu}.
+\]
+
+\begin{lemma}[Rent]\label{lem:rentlemma}
+For every initial law $\mu_0$ and every $t\ge1$,
+\[
+ s_t\ \ge\ \kappa\,n\,D_K^2.
+\]
+Hence ${L_T\ge S_T\ge\kappa\,(T-1)\,n\,D_K^2}$ for $T\ge1$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: local marginals.} Fix a centre $z$, let $A=z+\mathcal N$ and $\mathsf B=z+\mathcal N+\mathcal N$, and let $f$ be the law of $(X_A,Y_{\mathsf B})$ under $F_t$, where $(X,Y)$ is the pair at times $t,t+1$. Under $B_t$ the frame $Y$ has law $\mu_{t+1}$ and, given $Y$, the letters $X_i$ are independent with laws $k(\cdot\mid Y_{i+\mathcal N})$; since $i+\mathcal N\subseteq\mathsf B$ for $i\in A$, the law of $(X_A,Y_{\mathsf B})$ under $B_t$ is $\bar f(x_A,y_{\mathsf B})=\mu_{t+1}(y_{\mathsf B})\prod_{i\in A}k(x_i\mid y_{i+\mathcal N})$. For $t\ge1$ every local word has probability at least $\theta^{\nu+\mathsf M}$ under both: under $f$, bound the $\nu$ letters at time $t$ given time $t-1$ and then the $\mathsf M$ letters at time $t+1$ given the whole frame at time $t$; under $\bar f$, in the reverse order.
+
+\emph{Step 2: log-ratios.} As densities with respect to the uniform law $U$ on the $q^{\nu+\mathsf M}$ local words, $f$ and $\bar f$ are at least $m=(q\theta)^{\nu+\mathsf M}$. By the mean value theorem and the inequality $\int(\sqrt f-\sqrt{\bar f})^2\,dU\le D(f\Vert\bar f)$,
+\[
+ \|\log f-\log\bar f\|_{2,U}^2\le\frac4m\int\bigl(\sqrt f-\sqrt{\bar f}\bigr)^2\,dU\le\frac4m\,D(f\Vert\bar f).
+\]
+
+\emph{Step 3: selected coefficients.} Fix an orthonormal basis of functions of one letter under the uniform law whose first element is constant, and expand $g=\log f-\log\bar f$ in the product basis. Consider the monomials with a nonconstant factor in $y_z$, no other nonconstant factor in $Y$, and at least one nonconstant factor in $X_A$. Given $X_A$, the letter $Y_z$ is drawn from $k(\cdot\mid X_A)$ independently of everything else, so $\log f=\log k(y_z\mid x_A)+(\text{terms without }y_z)$, and on these monomials $\log f$ has the coefficients of $\varphi$. In $\log\bar f$ the factor $\log\mu_{t+1}(y_{\mathsf B})$ contains no input letter, and the factor $\log k(x_i\mid y_{i+\mathcal N})$ contains one input letter only. So the selected coefficients of $g$ are as follows: on a monomial with two or more input letters, the coefficient of $\varphi$; on the monomial with output type $a$ at $y_z$ and one input of type $a'$ at $x_{z+j}$, the difference $J_j^{aa'}-J_{-j}^{a'a}$ of the pair coefficient of $\varphi$ at offset $j$ and the transposed pair coefficient at offset~$-j$. The projection $\Pi_{\mathcal S}$ removes the coefficients with two or more input letters and replaces each pair coefficient by its average with its transpose, so its pair residual is half the difference above. By Bessel's inequality, $\|g\|_{2,U}^2\ge D_K^2$.
+
+\emph{Step 4: a fractional cover.} Since the $Y$-marginals of $F_t$ and $B_t$ agree,
+\[
+ s_t=\E_{\mu_{t+1}}D\Bigl(F_t(X\mid Y)\,\Big\Vert\,\prod_ik(X_i\mid Y_{i+\mathcal N})\Bigr).
+\]
+Given $Y$ the reference law is a product over sites, and every site lies in exactly $\nu$ of the blocks $z+\mathcal N$. For a law $P$ of $X$ and a product law $Q=\bigotimes_iQ_i$, expanding the entropy of each block by the chain rule in a fixed order of the sites and using that conditioning on fewer letters increases entropy gives $\sum_zD(P_{z+\mathcal N}\Vert Q_{z+\mathcal N})\le\nu D(P\Vert Q)$. Forgetting the letters of $Y$ outside $\mathsf B$ does not increase the conditional divergence on average, so $s_t\ge\nu^{-1}\sum_zD(f_z\Vert\bar f_z)$. Steps 2 and 3 give $D(f_z\Vert\bar f_z)\ge\frac m4D_K^2$ for every $z$, hence $s_t\ge\kappa nD_K^2$. The second claim follows from Lemma~\ref{lem:pathid}, since $s_0\ge0$ and $D(\mu_T\Vert\mu_0)\ge0$.
+\end{proof}
+
+\subsection{The reciprocal comparison}
+\begin{lemma}[A reversible neighbour]\label{lem:reciprocal}
+Let $\Pi_{\mathcal S}\varphi(a,x_{\mathcal N})=u(a)+\sum_j\tilde J_j(a,x_j)$, let $Q$ be the translation-invariant PCA with rows $\varrho(a\mid x_{\mathcal N})\propto\exp\Pi_{\mathcal S}\varphi(a,x_{\mathcal N})$, and put
+\[
+ \Lambda=q^{(\nu+1)/2}\log(1/\theta),\qquad\theta_Q=e^{-2\Lambda}/q,\qquad J_Q=2(\nu+1)\Lambda,\qquad C_Q=e^2q^{(\nu+1)/2}.
+\]
+Then $Q$ is reversible with stationary law
+\[
+ \pi_Q(x)\propto\exp\Bigl(\sum_iu(x_i)\Bigr)\prod_iZ_i(x),\qquad Z_i(x)=\sum_a\exp\Bigl[u(a)+\sum_j\tilde J_j(a,x_{i+j})\Bigr].
+\]
+Moreover, $Q$ has floor $\theta_Q$, $\pi_Q$ is $(\max\{1,2R\},J_Q)$-Gibbs, and for every local word $x_{\mathcal N}$ the single-site conditional law $\varrho(\cdot\mid x_{\mathcal N})$ is within total-variation distance $C_QD_K$ of $k(\cdot\mid x_{\mathcal N})$.
+\end{lemma}
+
+The comparison concerns single-site conditional laws, as in the definition of $\cB_r(K)$. The whole rows of $Q$ and $K$, products over the $n$ sites, need not be close. For instance, with $q=2$, $R=1$ and $k(a\mid x_{\mathcal N})=(1+\eps a\,x_{e_1})/2$, $0<\eps<1/2$, one finds $\varphi=a\,x_{e_1}\operatorname{artanh}\eps$ and $D_K=\operatorname{artanh}(\eps)/\sqrt2$, and the rows of $Q$ are $\propto\exp[\frac12a(x_{e_1}+x_{-e_1})\operatorname{artanh}\eps]$. At a frame with stripes $++--$ along $e_1$, on a torus whose first period is a multiple of four, every row of $Q$ is a fair coin while every row of $K$ has bias $\eps$, so the total-variation distance between the two product rows tends to one as $n$ grows.
+
+\begin{proof}
+The flow is $\pi_Q(x)Q(x,y)\propto\exp\bigl[\sum_iu(x_i)+\sum_iu(y_i)+\sum_i\sum_j\tilde J_j(y_i,x_{i+j})\bigr]$. Substituting $i'=i+j$ and $j'=-j$ and using $\tilde J_{-j}(a',a)=\tilde J_j(a,a')$ shows that the last sum is symmetric under exchanging $x$ and $y$, which is detailed balance. Since $\log k\in[\log\theta,0]$, $\|\varphi\|_\infty\le\log(1/\theta)$, so $\|\Pi_{\mathcal S}\varphi\|_2\le\log(1/\theta)$; the sup norm of a function of the $q^{\nu+1}$ equally weighted words is at most $q^{(\nu+1)/2}$ times its normalized $L^2$ norm, so $\|\Pi_{\mathcal S}\varphi\|_\infty\le\Lambda$. Averaging $\Pi_{\mathcal S}\varphi(a,x_{\mathcal N})$ over $x_{\mathcal N}$ gives $u(a)$, because the $\tilde J_j$ have zero sums in each argument, so $\|u\|_\infty\le\Lambda$. Hence $\varrho\ge e^{-2\Lambda}/q$, $\osc u\le2\Lambda$, and $\log Z_i=\log\sum_a\exp\Pi_{\mathcal S}\varphi(a,x_{i+\mathcal N})$ lies in $[\log q-\Lambda,\log q+\Lambda]$, so it has oscillation at most $2\Lambda$; it depends only on $x_{i+\mathcal N}$, a set of diameter $2R\le\max\{1,2R\}$. A site $m$ lies in the support of $u(x_m)$ and of the $\nu$ potentials $\log Z_i$ with $m\in i+\mathcal N$, so the oscillations at $m$ add up to at most $2(\nu+1)\Lambda=J_Q$.
+
+Finally $\varphi^\perp=\varphi-\Pi_{\mathcal S}\varphi$ has $\|\varphi^\perp\|_\infty\le q^{(\nu+1)/2}D_K$. For a fixed $x_{\mathcal N}$,
+\[
+ \log k(a\mid x_{\mathcal N})-\log\varrho(a\mid x_{\mathcal N})=\varphi^\perp(a,x_{\mathcal N})-\log\sum_{a'}\varrho(a'\mid x_{\mathcal N})e^{\varphi^\perp(a',x_{\mathcal N})},
+\]
+which has absolute value at most $2\|\varphi^\perp\|_\infty$. Hence the total-variation distance of the two single-site laws is $\frac12\sum_a\varrho(a\mid x_{\mathcal N})\bigl|e^{\log k-\log\varrho}-1\bigr|\le\frac12\bigl(e^{2\|\varphi^\perp\|_\infty}-1\bigr)$. This is at most $e^2\|\varphi^\perp\|_\infty\le C_QD_K$ when $\|\varphi^\perp\|_\infty\le1$, and at most $1<C_QD_K$ otherwise.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:rent}]
+Let $A$ and $C$ be the constants $A_0$ and $C_1$ of \eqref{eq:constants} for the parameters $(d,q,\theta_Q,\max\{1,2R\},J_Q)$, and let $r_0=r/C_Q$. If $D_K<r_0$, then every single-site conditional law of $Q$ is within total-variation distance less than $r$ of the corresponding law of $K$ (Lemma~\ref{lem:reciprocal}), and $Q$ has positive rows, so $Q\in\cB_r(K)$ and the robust memory keeps $k$ bits to time $T$ under $Q$. Since $\theta_Q\le1/q$ and
+\[
+ Q\in\mathcal K(d,q,\theta_Q,\max\{1,2R\},J_Q),
+\]
+Theorem~\ref{thm:A}(i) gives $k\le Cn(\log(T+2))^{-1/(d-1)}$. If $D_K\ge r_0$, Lemma~\ref{lem:rentlemma} gives $s_t\ge\kappa r_0^2n$ for every $t\ge1$ and $L_T\ge S_T\ge\kappa r_0^2(T-1)n$, for every initial law, including the laws conditional on each message, which is the second alternative with $c=\kappa r_0^2$; Lemma~\ref{lem:pathid} covers the case~$L_T=\infty$.
+\end{proof}
+
+The proof uses only that the reversible neighbour $Q$ belongs to the tolerated set. A memory that does not tolerate perturbations, or that is tested only on tables close to a nonreversible centre, is not covered.
+
+\begin{remark}[Site-dependent rules]\label{rem:sitedep}
+For rules that depend on the site, with a common stencil, the same steps define at every site $i$ a squared residual $D_i^2$: the sum of the squared coefficients of the log-row at $i$ on monomials with two or more input letters, plus a quarter of the sum, over the offsets $j$, of the squared differences between the pair coefficients of the output at $i$ with the input at $i+j$ and the transposed pair coefficients of the output at $i+j$ with the input at $i$. Step~3 applies centre by centre, the row at $i+j$ supplying the transposed pair coefficient, and the fractional cover is unchanged. This gives, with $\kappa$ as in Lemma~\ref{lem:rentlemma}, $s_t\ge\kappa\sum_iD_i^2$ for $t\ge1$, so the rent is extensive when the mean of $D_i^2$ is bounded below. A large residual at a few sites certifies only a rent of order $T$. Whether a robust site-dependent memory that beats Theorem~\ref{thm:A} must have residuals of positive mean is open: it would need a comparison rule close to the given one in the site-dependent robustness metric, beyond this local lower~estimate.
+\end{remark}

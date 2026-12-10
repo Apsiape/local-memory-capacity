@@ -1,0 +1,220 @@
+\section[Tightness: proofs of Theorem~\ref*{thm:B}\texorpdfstring{\protect\newline}{ }and Corollary~\ref*{cor:tiling}]{Tightness: proofs of Theorem~\ref*{thm:B} and Corollary~\ref*{cor:tiling}}\label{sec:construction}
+The construction routes the checks of an expanding parity code through wide low-temperature Ising strips. Every strip carries one bit of one variable to one check at fixed temperature, because its width grows logarithmically; the checks then make every message basin expensive to leave, because leaving it means violating a number of checks proportional to $N$. The dynamics is a two-colour synchronous heat bath, which is reversible and has a local Gibbs stationary law. All constants are fixed before $N$ grows, and none is optimized. Corollary~\ref{cor:tiling} then fills a torus with disjoint copies of the construction.
+
+\subsection{The outer code}
+\begin{lemma}[An expanding parity code]\label{lem:outer}
+There is $\alpha\in(0,1/8)$ such that for every large even $N$ there is a bipartite multigraph with $N$ variables of degree six and $N/2$ checks of degree twelve in which every set of $s$ variables, $1\le s\le\alpha N$, has more than $4s$ distinct neighbouring checks. Its even-parity code $\mathcal Z\subseteq\mathbb F_2^N$ (the words whose sum over every check, counted with multiplicity, is even) has dimension $k\ge N/2$ and minimum distance greater than $\alpha N$, and every word at distance $s$ from a codeword, $1\le s\le\alpha N$, violates at least $2s+1$ checks.
+\end{lemma}
+
+\begin{proof}
+Match the $6N$ variable stubs uniformly to the $6N$ check stubs. For a set of $s$ variables, $1\le s\le\alpha N$, and a set of $4s$ checks (note $4s\le N/2$), the probability that all $6s$ stubs of the variables land among the $48s$ stubs of the checks is at most $(48s/6N)^{6s}=(8s/N)^{6s}$, by sampling without replacement. Using $\binom Ns\le(eN/s)^s$, the expected number of violating pairs of sets is at most
+\[
+ \binom Ns\binom{N/2}{4s}\biggl(\frac{8s}N\biggr)^{6s}\le\biggl(\frac{64e^5s}N\biggr)^s .
+\]
+For $\alpha<1/(128e^5)$ the sum over $1\le s\le\alpha N$ tends to zero: the terms with $s\le\sqrt N$ are at most $(64e^5/\sqrt N)^s$ and the others at most $2^{-s}$. So for large $N$ some matching has the expansion property. A set $S$ of $s$ variables, $1\le s\le\alpha N$, sends $6s$ stubs to more than $4s$ checks; if $u_1$ of these checks receive one stub and $u_2$ at least two, then $u_1+u_2>4s$ and $u_1+2u_2\le6s$, so $u_1>2s$. Each of these $u_1$ checks sees exactly one variable of $S$, so flipping the variables of $S$ in any word changes their parities. Hence a word at distance $s$ from a codeword, $1\le s\le\alpha N$, violates more than $2s$ checks, no nonzero codeword has weight at most $\alpha N$, and $k\ge N-N/2$.
+\end{proof}
+
+This is the expander-code mechanism of Sipser and Spielman \cite{ss96}. Label the codewords bijectively by the messages in $\{0,1\}^k$. Appendix~\ref{app:programs} checks the union-bound arithmetic and the unique-neighbour counting exactly on finite ranges.
+
+\subsection{Register graphs and their two-colour dynamics}
+The hardware is a \emph{register graph}: a finite bipartite graph whose vertices, the registers, are placed at the sites of a torus, with colours $A$ and $B$. A spin register takes values $\pm1$, and a check register takes the $2^{11}$ even assignments $a\in\{\pm1\}^{12}$ with $\prod_ja_j=1$. Two spin registers joined by an edge interact through the weight $e^{J_{\rm f}s_is_j}$; a check register is joined to twelve spin registers, its terminals, through the weight $\prod_je^{J_ca_js_j}$. Every edge joins registers whose sites are at distance at most one, every site carries a bounded number of registers, and registers that belong to no edge are called unused. We add unused registers so that every site carries the same numbers of spin and check registers; the letter of a site is the list of the values of its registers, from an alphabet whose size depends only on these numbers. Let $\mu$ be the Gibbs law on the values of all registers, uniform on the unused ones.
+
+\begin{lemma}[Two-colour dynamics]\label{lem:twocolour}
+Let the synchronous PCA $K$ redraw every register of colour $A$ from $\mu$ given the previous values of the registers of colour $B$, and every register of colour $B$ from $\mu$ given the previous values of colour $A$, independently. Then the rows of $K$ at a site depend only on the previous frame within distance one, $K$ has a positive floor that depends only on the couplings, the degrees and the number of registers per site, and $K$ is reversible with stationary law $\pi=\mu_A\otimes\mu_B$, the product of the two colour marginals of $\mu$. The law $\pi$ is $(2,J')$-Gibbs on the sites, with $J'$ depending only on the same quantities.
+\end{lemma}
+
+\begin{proof}
+Registers of one colour do not interact, so $\mu(x_A\mid x_B)=\prod_{r\in A}\mu(x_r\mid x_{N(r)})$, where $N(r)$ is the set of neighbours of $r$; this is a product of conditionals of single registers given registers within distance one, and the same holds for $B$. Each such conditional is bounded below in terms of the couplings and the degree, which gives the floor. The transition from $(a,b)$ to $(a',b')$ has probability $\mu(a'\mid b)\mu(b'\mid a)$, so the flow under $\mu_A\otimes\mu_B$ is
+\[
+ \mu_A(a)\mu_B(b)\mu(a'\mid b)\mu(b'\mid a)=\mu(a',b)\,\mu(a,b'),
+\]
+which is symmetric under exchanging $(a,b)$ and $(a',b')$; this is detailed balance. Summing $\mu(a,b)$ over $b$ factorizes over the registers $r\in B$, because they do not interact, and gives $\mu_A(a)\propto\prod_{r\in B}Z_r(a_{N(r)})$ with $Z_r$ the partition function of $r$ in the field of its neighbours. The neighbours of $r$ lie within distance one of the site of $r$, so $\log Z_r$ is a potential of diameter at most two on the sites, with oscillation bounded by twice the total coupling at $r$; the same holds for $\mu_B$, and each site meets a bounded number of such potentials.
+\end{proof}
+
+Two laws appear here and should not be confused: $\mu$, which the single-register heat baths below preserve, and the stationary law $\pi=\mu_A\otimes\mu_B$ of $K$. The proof of recovery uses an exact identity between the synchronous dynamics and single-register heat baths of $\mu$.
+
+\begin{lemma}[Ancestral chain]\label{lem:ancestral}
+Let the initial frame have independent colour parts, $x_A\sim\nu_A$ and $x_B\sim\nu_B$, the two marginals of a law $\nu$ on all registers. For $t\ge1$, the law of the colour-$A$ part at time $t$ equals the law of the colour-$A$ part after $t$ alternating colour updates of $\mu$ started from $\nu$, the first of which updates $B$ if $t$ is even and $A$ if $t$ is odd. Each colour update is a product of single-register heat baths of $\mu$ applied in any order, and each of these preserves $\mu$.
+\end{lemma}
+
+\begin{proof}
+The colour-$A$ part at time $t$ is drawn given the colour-$B$ part at time $t-1$, which is drawn given the colour-$A$ part at time $t-2$, and so on back to time $0$. This chain of alternating conditional draws reaches the initial colour-$A$ part if $t$ is even and the initial colour-$B$ part if $t$ is odd, and it uses only one of the two marginals of the initial law. The alternating chain started from $\nu$ makes the same draws, and its first update replaces the colour whose initial value is not used. Registers of one colour do not interact, so a colour update is the product of the heat baths of its registers in any order.
+\end{proof}
+
+The lemma identifies laws at one fixed time $t$; it does not say that a trajectory of $K$ performs single-register heat baths. The auxiliary alternating chain depends on $t$, and an estimate for it at each $t$ is all that a reader at time $t$ needs.
+
+\subsection{The check gadget}
+\begin{lemma}[Parity gadget]\label{lem:gadget}
+For signs $s_1,\dots,s_{12}$,
+\[
+ \sum_{a\ \text{\upshape even}}\ \prod_{j=1}^{12}e^{J_ca_js_j}=\tfrac12\Bigl[(2\cosh J_c)^{12}+\Bigl(\prod_js_j\Bigr)(2\sinh J_c)^{12}\Bigr].
+\]
+Hence, after summing out the check registers, the law of the spin registers is proportional to $\mu^\circ(s)\,\lambda_c^{u(s)}$, where $\mu^\circ$ is the Gibbs law with the check couplings removed, $u(s)$ is the number of checks whose twelve terminals have product $-1$, and $\lambda_c=(1-\tanh^{12}J_c)/(1+\tanh^{12}J_c)$.
+\end{lemma}
+
+\begin{proof}
+Insert $(1+\prod_ja_j)/2$ in the unrestricted sum over $a\in\{\pm1\}^{12}$ and factorize:
+\[
+ \sum_{a_j}e^{J_ca_js_j}=2\cosh J_c,\qquad\sum_{a_j}a_je^{J_ca_js_j}=2s_j\sinh J_c.
+\]
+The ratio of the weights for odd and even terminal parity is $\lambda_c$.
+\end{proof}
+
+The value of $\lambda_c$ can be made as small as desired at a finite coupling $J_c$. Appendix~\ref{app:programs} checks Lemma~\ref{lem:gadget} by enumeration and by an independent recursion for $2\le m\le12$ terminals.
+
+\subsection{Layouts}
+Fix an even width $w$, to be chosen of order $\log(N+2)$, and the code of Lemma~\ref{lem:outer}, with the incidences of each check numbered $1,\dots,12$. A \emph{strip} of length $l$ and width $w$ is a rectangle graph $[0,l]\times[0,w-1]$ of spin registers with nearest-neighbour edges, whose two \emph{midpoints} are $(0,w/2)$ and $(l,w/2)$. All strips below have length $l\ge w$.
+
+\paragraph{Dimension two.} Use a square of side $L'=O(Nw)$ inside an even-sided torus, with a margin free of edges. Variable $v$ owns a horizontal band of $w$ rows, and the bands are separated by gaps; its \emph{horizontal strip} fills its band in one horizontal register. Check $c$ owns a vertical band of $w$ columns. For its incidence number $j$, joined to the variable $v$, a \emph{vertical strip} in the $j$-th vertical register fills the band of $c$ from a common bottom row, below all variable bands, up to the top of the band of $v$. On the $w\times w$ square where this vertical strip overlaps the band of $v$, every site carries a rung, an edge between its horizontal register and its $j$-th vertical register. Other crossings carry no edge. The twelve bottom midpoints of the vertical strips of a check sit at one site, which also carries the check register joined to these twelve terminals. The reference spin of $v$ is the left midpoint of its horizontal strip; by shifting bands by a bounded amount, all reference spins get the same checkerboard parity. Colour horizontal registers by the parity of the site, vertical registers by the opposite parity, and each check register opposite to its terminals; then the graph is bipartite, all references have colour $A$, and every site has thirteen spin registers and one check register, so $q_2=2^{13}\cdot2^{11}=2^{24}$. The variable component of $v$ is its horizontal strip, its six vertical strips and their rungs (Figure~\ref{fig:layout}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.56,every node/.style={font=\small}]
+\fill[black!7] (0,-2.8) rectangle (16,10);
+\foreach \y/\lab in {7.4/1,4.9/2,2.4/3}{
+ \fill[black!25] (0,\y) rectangle (16,\y+1);
+ \fill (0.5,\y+0.5) circle (3pt);
+}
+\fill[pattern=north east lines,pattern color=black!75] (4,-1.2) rectangle (5,8.3);
+\fill[pattern=north west lines,pattern color=black!65] (11,-1.2) rectangle (12,5.8);
+\fill[black] (4,7.4) rectangle (5,8.4);
+\fill[black] (4,2.4) rectangle (5,3.4);
+\fill[black] (11,4.9) rectangle (12,5.9);
+\draw[thick] (3.4,-2.4) rectangle (5.6,-1.2);
+\draw[thick] (10.4,-2.4) rectangle (12.6,-1.2);
+\node at (4.5,-1.8) {$c$};
+\node at (11.5,-1.8) {$c'$};
+\draw[decorate,decoration={brace,amplitude=3pt}] (-0.3,7.4)--(-0.3,8.4) node[midway,left=4pt] {$w$};
+\node[right] at (16.4,7.9) {variable 1};
+\node[right] at (16.4,5.4) {variable 2};
+\node[right] at (16.4,2.9) {variable 3};
+\draw[black!70] (12.1,0.4)--(16.35,0.4);
+\node[right] at (16.4,0.4) {vertical strips};
+\node[right] at (16.4,-1.8) {check registers};
+\node[above right,inner sep=1pt] at (0.15,8.5) {reference};
+\end{tikzpicture}
+\caption{The layout in two dimensions, not to scale, inside its square of side $L'$ (light grey). Horizontal strips (grey) carry the variables, one per band of width $w$; the reference spin of each variable is the dot at the left end of its strip. Each check owns a vertical band (hatched). For each incidence of the check, a vertical strip in its own register rises in that band from the check register at the bottom to the band of the incident variable, so the strips of one check share their columns; here check $c$ is joined to variables 1 and 3, and check $c'$ to variable 2. On the overlap square (black) every site carries a rung between the horizontal register and the vertical register of that incidence. Crossings without a black square carry no edge: the strips there use different registers at the same sites. Only a few strips are drawn; every variable has six incidences and every check~twelve.}\label{fig:layout}
+\end{figure}
+
+\paragraph{Dimension three and higher.} Let $p=d-1\ge2$ and $N=h^p$ with $h$ even, and write $[h]=\{0,1,\dots,h-1\}$. We route the incidences through a mesh.
+
+\begin{lemma}[Mesh routing]\label{lem:routing}
+Let $H_p=(2^p-1)(h+1)$. For every permutation $\sigma$ of $[h]^p$ there are lattice paths in the box $[h]^p\times[0,H_p]$, with unit steps, from $(u,0)$ to $(\sigma(u),H_p)$ for every $u$, such that every edge is used by at most two paths, every vertex by at most three, and every path has at most $(2^p-1)(2h+1)$ steps. No edge lies in the bottom face $[h]^p\times\{0\}$ or in the top face $[h]^p\times\{H_p\}$.
+\end{lemma}
+
+\begin{proof}
+For $p=1$ let $H_1=h+1$; the path from $s$ to $\sigma(s)$ rises in column $s$ from height $0$ to height $s+1$, runs horizontally at that height to column $\sigma(s)$, and rises in that column to $H_1$. Since $0\le s<h$, every horizontal run lies at a height between $1$ and $h$, so no edge lies in the two faces, and the path has at most $H_1+h-1\le2h+1$ steps. A horizontal edge at height $s+1$ is used only by the path from $s$; a vertical edge in column $c$ is used at most by the path from $c$, below height $c+1$, and by the path into $c$, above the height of its horizontal run; a vertex is used at most by these two paths and by the horizontal run at its height.
+
+For $p\ge2$ group the points by their first coordinate. The numbers of points sent from group $a$ to group $a'$ form an $h^{p-1}$-regular bipartite multigraph on the groups. It is the union of $h^{p-1}$ perfect matchings by K\"onig's theorem: for a set $U$ of groups on one side, the $h^{p-1}|U|$ edges leaving $U$ end in the set of their neighbours, which receives at most $h^{p-1}$ edges per group, so Hall's condition holds, and removing a perfect matching leaves a regular multigraph. Label the matchings by $[h]^{p-1}$ and give every point the label of the matching that contains its edge; within each input group, and within each output group, the labels are distinct. In a first stage, of height $H_{p-1}$, route within each slab $\{a\}\times[h]^{p-1}$ every point to its label, by induction. In a second stage, of height $H_1$, route on each line of fixed label from the input group to the output group, by the case $p=1$. In a third stage, of height $H_{p-1}$, route within each output slab from the label to the final position, by induction. Simultaneous routes in one stage lie in disjoint slabs or lines. By induction no edge of a stage lies in its bottom or top face, so the face between two stages carries no edge; every point of it is the end of exactly one path of the earlier stage and the start of the same path in the later one, so it is used by one path. Since $2H_{p-1}+H_1=H_p$, the bounds on edges and vertices carry over, and the lengths add up to at most $2(2^{p-1}-1)(2h+1)+(2h+1)=(2^p-1)(2h+1)$.
+\end{proof}
+
+Place the variables on the bottom face $[h]^p\times\{0\}$ and the $N/2$ checks on $N/2$ of the $N$ points of the top face. Pad the incidence graph, whose degrees are six and twelve, with dummy edges to a $12$-regular bipartite multigraph between the $N$ points of the bottom face and the $N$ points of the top face (the top points without a check receive dummy edges only), split it into twelve perfect matchings by K\"onig's theorem, route each as a permutation by Lemma~\ref{lem:routing}, and discard the dummy edges. Every incidence is routed once, and every coarse edge carries at most $24$ paths. Dilate the box by an even integer $\zeta$ with $4w\le\zeta\le8w$, so that every unit step of a path becomes $\zeta$ unit steps $x_0,x_1,\dots,x_l$, with $l$ even and $l\ge\zeta\ge w$. For each routed incidence, embed a strip of length $l$ and width $w$ by
+\[
+ (t,j)\longmapsto x_t+j(1,1,\dots,1),
+\]
+with every point $(t,j)$ in a register of its own, joined only by the edges of the strip.
+
+\begin{lemma}[Strip embedding]\label{lem:embedding}
+Every edge of a strip joins sites at distance one, and every site carries at most $C_d$ strip registers. The six source midpoints of the strips of a variable lie at one site, and the twelve end midpoints of the strips of a check lie at one site.
+\end{lemma}
+
+\begin{proof}
+The edges of a strip have displacements $x_{t+1}-x_t$, a unit vector, and $(1,\dots,1)$, both of length one in the $\ell^\infty$ distance. A site $y$ receives the point $(t,j)$ of a strip only if $x_t=y-j(1,\dots,1)$ is within distance $w$ of $y$. Because $\zeta\ge4w$, the site $y$ is within distance $w$ of a bounded number of dilated coarse edges, each carrying at most $24$ paths, each of which passes along it once. On one straight segment along an axis $e_i$, the point $y-j(1,\dots,1)$ lies on the segment's line for at most one $j$, since $d\ge2$, and then for at most one $t$. Hence $y$ has a bounded number of preimages. The source midpoint of a strip from the variable at $u$ is $\zeta(u,0)+\frac w2(1,\dots,1)$, the same for its six strips, and similarly at the checks.
+\end{proof}
+
+Identify the six source midpoints of each variable into one reference spin, of degree at most $18$, keep the twelve end midpoints of each check as separate terminal registers, and put the check register at their site. Since $l$ is even, both midpoints of a strip have the abstract checkerboard colour of $w/2$; call this colour $A$, colour the check registers $B$, and colour the other strip registers by their abstract checkerboard colour. The graph is bipartite, and every site carries a bounded number of registers. Place the box in a cubic torus of side $O_d(hw)$ with a margin free of edges; then $n=O_d(h^dw^d)=O_d(N^{d/(d-1)}\log^d(N+2))$. Appendix~\ref{app:programs} checks Lemma~\ref{lem:routing}, the overlay of twelve matchings and Lemma~\ref{lem:embedding} on small instances. The variable component of $v$ is now its six strips glued at the reference.
+
+\subsection{Transmission along a strip}
+Let $\mu^\circ$ be the Gibbs law of the register graph with the check couplings removed. Different variable components do not interact under $\mu^\circ$, and the reference sign of each is uniform by spin-flip symmetry. Call a variable \emph{bad} if one of its six terminal spins differs from its reference spin. We first estimate crossings of one strip under independent bond percolation.
+
+\begin{lemma}[Crossing a strip]\label{lem:strip}
+There is an absolute constant $C$ such that the following holds. Let $w\ge2$ be even and $l\ge w$, and let every edge of a strip of length $l$ and width $w$ be open independently with probability $1-\xi$, where $0<\xi\le1/8$. Let the two \emph{targets} be the two midpoints, or one midpoint and the opposite short side. The probability that no open path joins the two targets is at most
+\[
+ f(\xi)+C(l+w)(4\xi)^{w/3-2},\qquad f(\xi)=C\sum_{j\ge1}(j+1)(4\xi)^j .
+\]
+If $\xi=0$, every edge is open and the two targets are always joined.
+\end{lemma}
+
+\begin{proof}
+Draw the strip in the plane, split the exterior face into one boundary position per boundary edge, and mark the two boundary arcs between the two targets: between the two midpoints, or between the starting midpoint and the far short side. Suppose that the targets are not joined by an open path. The closed edge boundary of the open cluster of the starting midpoint then contains a simple dual path of closed edges joining the two arcs: trace that boundary between its contacts with the two arcs and drop loops. Let $j\ge1$ be its number of edges. Up to the unit shift of dual vertices, any position on a long side is at distance at least $w/2-1$ from the opposite arc, so if $j<w/3-2$ the path has no endpoint on a long side; since $l\ge w$, its endpoints then lie on one short side, on the two sides of the height of the midpoint, hence within distance $j+2$ of that midpoint. (When the target is a whole short side, such a short path cuts off the starting midpoint.) So a dual path with $j<w/3-2$ starts at one of at most $C(j+1)$ positions, and an arbitrary one at one of at most $C(l+w)$ positions. From a given start there are at most $4^j$ dual paths with $j$ edges, and a given one is closed with probability $\xi^j$, since its edges are distinct. Summing over $j<w/3-2$ gives at most $f(\xi)$, and over $j\ge w/3-2$ at most $C(l+w)\sum_{j\ge w/3-2}(4\xi)^j\le2C(l+w)(4\xi)^{w/3-2}$, since $4\xi\le1/2$; enlarging $C$ absorbs the factor $2$.
+\end{proof}
+
+\begin{lemma}[Thick strips transmit]\label{lem:transmission}
+For every $p_{\rm bad}>0$ there are $J_{\rm f}$ and $A_w$ such that, with $w$ the even integer nearest to $A_w\log(N+2)$, every variable is bad with $\mu^\circ$-probability at most $p_{\rm bad}$, also conditionally on either value of its reference spin, for all large $N$; under $\mu^\circ$ different variables are bad independently.
+\end{lemma}
+
+\begin{proof}
+Write the weight of an edge as a constant times $1+(e^{2J_{\rm f}}-1)\one\{s_i=s_j\}$ and expand: this gives the Edwards--Sokal coupling of $\mu^\circ$ on one variable component with the random-cluster measure with edge parameter $p=1-e^{-2J_{\rm f}}$ and cluster weight two, in which the open clusters carry independent uniform signs \cite[Section~2]{grimmett}. Given all other edges, an edge is open with probability $p$ or $p/(p+2(1-p))=\tanh J_{\rm f}$ \cite[Section~3.3, Theorem~3.4]{grimmett}, so with probability at least $\tanh J_{\rm f}$. Revealing the edges one at a time and comparing with independent uniform variables, the open edges therefore dominate independent bond percolation with closed probability $\xi=1-\tanh J_{\rm f}$ \cite[Section~3.1, Theorem~3.2]{grimmett}; this holds on the whole component, which need not be planar. Registers joined by open paths carry the same sign. Let $E$ be the event that every terminal of the variable lies in the open cluster of its reference. This event is increasing in the open edges, so by the domination its probability of failing under the random-cluster measure is at most its probability of failing under independent bond percolation; and on $E$ all six terminal signs equal the reference sign, so the variable is not bad. We bound the failure of $E$ under independent bond percolation, which we assume from now on, by exhibiting a witness for $E$; planarity is used only inside each strip.
+
+In dimension $d\ge3$ the witness is an open path in each of the six strips joining its two midpoints. In dimension two it consists of an open path along the horizontal strip from the reference to its far short side, an open path along every vertical strip from its bottom midpoint to its top side, and an open rung in each of the six overlap squares at a site chosen as follows. The overlap square spans the full width of both strips, so the path along the horizontal strip contains a left-to-right crossing of the square, and the path along the vertical strip contains a bottom-to-top crossing of it; two such crossings in the common planar coordinates share a site. Choose such a site by a fixed rule from the strip edges alone. Conditionally on the strip edges its rung is open with probability $1-\xi$, so the probability that at least one of the six chosen rungs is closed is at most $6\xi$. In both cases the witness puts all six terminals in the open cluster of the reference, so $E$ occurs.
+
+Every strip has length $l\ge w$ and $l\le N^{C'}$ for a constant $C'$, and a variable has at most seven strips, so by Lemma~\ref{lem:strip} the probability that the witness is absent is at most $7f(\xi)+6\xi+7C(N^{C'}+w)(4\xi)^{w/3-2}$. Since $E$ occurs whenever the witness is present, the probability that $E$ fails is at most the same bound, and by the comparison above so is the probability under $\mu^\circ$ that the variable is bad. Choose $J_{\rm f}$ so that $0<\xi\le1/8$ and $7f(\xi)+6\xi\le p_{\rm bad}/2$, and then $A_w$ so that the last term is at most $p_{\rm bad}/2$ for all large $N$. Different variable components do not interact under $\mu^\circ$, so variables are bad independently, and the bound holds conditionally on the reference sign by spin-flip symmetry of the component.
+\end{proof}
+
+\subsection{A rare boundary around every message}
+For a codeword $z$, let $H_z$ be the event that the reference spins spell $z$, and for $s=\lfloor\alpha N/4\rfloor$ let $G_z$ be the event that they spell a word at Hamming distance exactly $s$ from $z$. For large $N$, $s\ge1$.
+
+\begin{lemma}[The shell]\label{lem:shell}
+For every $a_{\rm s}>0$ there are $\lambda_c,p_{\rm bad}>0$ such that, for all large $N$ and every codeword $z$, $\mu(G_z)\le e^{-a_{\rm s}N}\mu(H_z)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:gadget}, $\mu(G_z)/\mu(H_z)=\E_{\mu^\circ}[\one_{G_z}\lambda_c^u]/\E_{\mu^\circ}[\one_{H_z}\lambda_c^u]$. Under $\mu^\circ$ the reference signs are independent and uniform, and given them the variables are bad independently, each with probability at most $p_{\rm bad}$ (Lemma~\ref{lem:transmission}). On $H_z$, if no variable is bad, every check sees the parity of the codeword $z$, so $u=0$; hence the denominator is at least $2^{-N}(1-p_{\rm bad})^N$. On $G_z$ the reference word violates at least $2s+1$ checks by Lemma~\ref{lem:outer}. A bad variable changes the terminal parity of at most six checks, so if fewer than $s/6$ variables are bad, more than $s$ checks have odd terminal parity and $\lambda_c^u\le\lambda_c^s$. The probability that at least $s/6$ variables are bad is at most $2^Np_{\rm bad}^{s/6}$ by a union bound over sets of $\lceil s/6\rceil$ variables. Hence
+\[
+ \frac{\mu(G_z)}{\mu(H_z)}\le\frac{\lambda_c^s+2^Np_{\rm bad}^{s/6}}{2^{-N}(1-p_{\rm bad})^N},
+\]
+which is at most $e^{-a_{\rm s}N}$ for large $N$ once $p_{\rm bad}\le1/2$ and $\lambda_c$ and $p_{\rm bad}$ are small enough that $\tfrac\alpha4\log(1/\lambda_c)$ and $\tfrac\alpha{24}\log(1/p_{\rm bad})$ exceed $2\log2+2p_{\rm bad}+2a_{\rm s}$, using $-\log(1-p_{\rm bad})\le2p_{\rm bad}$.
+\end{proof}
+
+The estimate counts the entropy of strip defects at the fixed temperature: a codeword is protected not by an energy barrier alone but by the ratio of two Gibbs masses.
+
+\subsection{Proof of Theorem~\ref*{thm:B}}
+Fix $a_{\rm s}=1$, choose $\lambda_c,p_{\rm bad}$ by Lemma~\ref{lem:shell}, $J_c$ so that the gadget has this $\lambda_c$, and $J_{\rm f},A_w$ by Lemma~\ref{lem:transmission}. Let $K_N$ be the two-colour dynamics of Lemma~\ref{lem:twocolour}, with unused registers refreshed uniformly. By Lemma~\ref{lem:twocolour} it has range one, a floor $\theta_d$ and alphabet size $q_d$ independent of $N$, and it is reversible with a $(2,J_d)$-Gibbs stationary law; its tables depend on the site through the layout. This proves (i) and (ii), and $n_N\le C_dN^{d/(d-1)}\log^d(N+2)$ by the layouts; enlarging $C_d$, every site carries at most $C_d$ registers.
+
+To store the codeword $z$, load the two colour marginals of $\nu_z=\mu(\cdot\mid H_z)$ independently. The reader takes the reference word at time $t$, which lies in colour $A$, decodes it to the nearest codeword in Hamming distance (with a fixed rule for ties), and returns its label; it does not depend on the message. Fix $t\ge0$. By Lemma~\ref{lem:ancestral}, the law of the reference word at time $t$ equals its law in an auxiliary chain: at most $C_dn_Nt$ single-register heat baths of $\mu$ started from $\nu_z$. Since $\nu_z\le\mu/\mu(H_z)$ and every heat bath preserves $\mu$, every intermediate law of the auxiliary chain is at most $\mu/\mu(H_z)$, so at every step of it the reference word lies in $G_z$ with probability at most $e^{-N}$ (Lemma~\ref{lem:shell}). A single heat bath changes at most one reference spin, and the auxiliary chain starts at distance zero from $z$, so it cannot reach distance $s$ or more without passing through distance exactly $s$. These crossings are those of the auxiliary chain; the stationary law of $K_N$ itself is $\mu_A\otimes\mu_B$, and nothing is claimed about its trajectories. Hence, for every $t\ge0$ and every codeword $z$,
+\begin{equation}\label{eq:Berror}
+ \P\bigl(\text{the reference word at time $t$ is at distance at least $s$ from $z$}\bigr)\ \le\ (C_dn_Nt+1)\,e^{-N}.
+\end{equation}
+Since the distance of the code exceeds $\alpha N\ge4s$, nearest-codeword decoding returns $z$ outside this event. For $t\le T_N=\lfloor e^{N/3}\rfloor$ the error is at most $(C_dn_N+1)e^{-2N/3}\le1/3$ for $N\ge N_d$, uniformly in $z$, which proves (iii) with $c_d=1/3$ and $k_N\ge N/2$ by Lemma~\ref{lem:outer}.
+
+Finally $\log(T_N+2)\ge N/4$ for large $N$, so $k_N(\log(T_N+2))^{1/(d-1)}\ge cN^{d/(d-1)}$, while $n_N\le C_dN^{d/(d-1)}\log^d(N+2)$ and $\log(N+2)\le\log(n_N+2)$; this gives the last claim. \qed
+
+\begin{remark}[Sizes]\label{rem:constants}
+The expansion constant of Lemma~\ref{lem:outer} satisfies $\alpha<1/(128e^5)<5.3\cdot10^{-5}$, so the shell radius $s=\lfloor\alpha N/4\rfloor$ is nonzero only for $N\ge4/\alpha>512e^5>7.5\cdot10^4$ (for $s=0$ the shell $G_z$ is $H_z$ itself), and the couplings required by the displayed estimates are very large. The theorem is an existence statement about scaling. In two dimensions it keeps about $N$ bits for a time $e^{cN}$ on $O(N^2\log^2N)$ sites, so both $k$ and $\log T$ are of order $L/\log L$ on a square of side $L$.
+\end{remark}
+
+\subsection{Proof of Corollary~\ref*{cor:tiling}: tiling}
+Let $q_d,\theta_d,J_d,C_d,N_d$ be as in Theorem~\ref{thm:B} and its proof, call an integer $N\ge N_d$ \emph{admissible} if $N=h^{d-1}$ for an even integer $h$ (every even $N$ if $d=2$), and write $\mathcal L=\log(T+2)$. We use two facts from the proof of Theorem~\ref{thm:B}. First, \eqref{eq:Berror} holds for every admissible $N$, every $t\ge0$ and every codeword. Second, the layout of $K_N$ lies in a box separated from the faces of its cubic torus by a margin of at least one site free of edges; cutting the torus open along the margin, we regard $K_N$ as acting on a cube $Q_N$ of side $L_N=n_N^{1/d}$ in which every edge joins two sites at distance at most one without wrapping around, and the potentials of its stationary law, which are supported on the neighbours of single registers, have diameter at most two in $Q_N$.
+
+\emph{Choice of $N$.} Assume $\mathcal L\ge\log(n+2)$, $\mathcal L\ge N_d+\log(3(C_d+1))$ and $\mathcal L\ge e$. Let $N_0=\max\{N_d,\ \mathcal L+\log(n+2)+\log(3(C_d+1))\}\le3\mathcal L$, and let $N$ be the least admissible integer with $N\ge N_0$. The least even $h$ with $h^{d-1}\ge N_0$ is at most $N_0^{1/(d-1)}+2\le3N_0^{1/(d-1)}$, so $N\le3^{d-1}N_0\le3^d\mathcal L$, and since $\log\mathcal L\ge1$,
+\[
+ \log(N+2)\le\log\bigl((3^d+2)\mathcal L\bigr)\le C_*\log\mathcal L,\qquad C_*=1+\log(3^d+2).
+\]
+Hence $L_N=n_N^{1/d}\le C_d^{1/d}N^{1/(d-1)}\log(N+2)\le C_9\,\mathcal L^{1/(d-1)}\log\mathcal L$, with $C_9=C_d^{1/d}3^{d/(d-1)}C_*$.
+
+\emph{Room for the copies.} Assume also $\mathcal L\le c_1L^{d-1}/\log^{d-1}(L+2)$, where
+\[
+ c_1\le1\qquad\text{and}\qquad c_1^{1/(d-1)}\le1/(2(d-1)C_9).
+\]
+Then $\mathcal L\le L^{d-1}$, so $\log\mathcal L\le(d-1)\log(L+2)$, and
+\[
+ \mathcal L^{1/(d-1)}\le c_1^{1/(d-1)}L/\log(L+2),\qquad\text{so}\qquad 2L_N\le2(d-1)C_9c_1^{1/(d-1)}L\le L.
+\]
+
+\emph{The tiled dynamics.} Let $m'=\lfloor L/L_N\rfloor\ge L/(2L_N)\ge1$, and place $m=m'^d$ disjoint translates of $Q_N$ in $V$, at the points $L_N(j_1,\dots,j_d)$ with $0\le j_i<m'$. Let $K$ use the rows of $K_N$, translated, at the sites of each copy, and the uniform row at every other site. Since no edge of $K_N$ wraps around $Q_N$ and translation does not increase distances, the rows of $K$ at a site depend only on the previous frame within distance one. The uniform row has floor $1/q_d\ge\theta_d$. The dynamics $K$ is a product of independent chains on the copies and on the remaining sites; so it is reversible, and its stationary law is the product of the stationary laws of the copies, whose potentials have diameter at most two and the same oscillation sums at every site as in $K_N$, and of the uniform law elsewhere. Hence $K\in\mathcal K(d,q_d,\theta_d,2,J_d)$.
+
+\emph{Memory.} A message is a list of $m$ messages of $K_N$, one per copy, so $k=mk_N\ge mN/2$. The encoder loads each copy independently with the encoder of $K_N$ for its message, and the remaining sites uniformly; the reader applies the reader of $K_N$ to each copy. Under $K$ each copy evolves as $K_N$ from its own initial law, so by \eqref{eq:Berror} and a union bound over the copies, for every message and every $t\le T$ the reader errs with probability at most
+\[
+ m(C_dn_Nt+1)e^{-N}\le(C_dnT+n)e^{-N}\le(C_d+1)(n+2)(T+2)e^{-N_0}\le\tfrac13,
+\]
+using $mn_N\le n$, $m\le n$ and $N\ge N_0$. So the encoder and the reader keep $k$ bits jointly to every time $t\le T$.
+
+\emph{Count.} Since $m\ge(L/(2L_N))^d=n/(2^dn_N)$,
+\[
+ k\ \ge\ \frac{nN}{2^{d+1}n_N}\ \ge\ \frac{n}{2^{d+1}C_d\,N^{1/(d-1)}\log^d(N+2)}\ \ge\ \frac{n}{2^{d+1}C_d\,3^{d/(d-1)}C_*^d}\,\mathcal L^{-1/(d-1)}(\log\mathcal L)^{-d}.
+\]
+Finally, since $\log(n+2)\ge\log3$, the three lower assumptions on $\mathcal L$ hold once
+\[
+ \mathcal L\ge C\log(n+2),\qquad C=\max\{1,(N_d+\log(3(C_d+1)))/\log3,\,e/\log3\},
+\]
+and the corollary holds with this $C$ and $c=\min\{c_1,(2^{d+1}C_d3^{d/(d-1)}C_*^d)^{-1}\}$. \qed

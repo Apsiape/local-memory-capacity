@@ -1,0 +1,30 @@
+\section{Cells, skeletons and sweeps}\label{sec:geometry}
+Every proof in this paper uses the same partition of a torus into small cells separated by a thin skeleton, and the same order in which to sweep through one cell. Let $V=\prod_{i=1}^j\Z/L_i\Z$ be a $j$-dimensional torus with $n$ sites, and let $b,\ell\ge1$ be integers.
+
+\begin{definition}[The cell partition]\label{def:partition}
+Cut every axis with $L_i>\ell$ into $\lceil L_i/\ell\rceil$ consecutive nonempty intervals of length at most $\ell$, and mark the first $\min\{b,\text{length}\}$ positions of each interval; leave every axis with $L_i\le\ell$ uncut, with no marked position. The \emph{skeleton} $\Sk$ is the set of sites with at least one marked coordinate (Figure~\ref{fig:skeleton}). A \emph{cell} is a product $c=I_1\times\dots\times I_j$ in which $I_i$ is the set of unmarked positions of one interval with more than $b$ positions if axis $i$ is cut (so that $I_i\neq\emptyset$), and the whole cycle $\Z/L_i\Z$ if it is not.
+\end{definition}
+
+\begin{lemma}[Cells and skeleton]\label{lem:partition}
+The complement $V\setminus\Sk$ is the disjoint union of the cells; every cell has at most $\ell$ positions along every axis, hence at most $\ell^j$ sites; two sites in different cells are at distance greater than $b$; and $|\Sk|\le2jbn/\ell$.
+\end{lemma}
+
+\begin{proof}
+The first two claims hold by construction. Two sites in different cells lie, for some cut axis $i$, in the unmarked parts $I\neq I'$ of two different intervals. Both parts are nonempty, so each of the two intervals has more than $b$ positions and begins with exactly $b$ marked positions, directly before its unmarked part. A walk along axis $i$ from a position of $I$ to a position of $I'$ in the increasing direction enters the interval of $I'$ at its first position, so it passes the $b$ marked positions directly before $I'$. A walk in the decreasing direction, read backwards, is a walk in the increasing direction from $I'$ to $I$, so it passes the $b$ marked positions directly before $I$. In either direction the walk has at least $b+1$ steps. Hence the two positions are at cyclic distance at least $b+1$, and the two sites at distance greater than $b$. On a cut axis the number of marked positions is at most $b\lceil L_i/\ell\rceil\le b(L_i/\ell+1)\le2bL_i/\ell$, because $L_i>\ell$; so at most $2bn/\ell$ sites have a marked $i$-th coordinate, and summing over the at most $j$ cut axes gives $|\Sk|\le2jbn/\ell$.
+\end{proof}
+
+\begin{definition}[Sweep order]\label{def:sweep}
+Let $c$ be a cell, and let its positions along the first axis be $s_0,s_0+1,\dots,s_0+m-1$ modulo $L_1$, with $s_0$ the first unmarked position of the interval if the axis is cut and $s_0=0$ otherwise. The \emph{slice} of offset $t$ is the set of sites of $c$ with first coordinate $s_0+t$. The \emph{sweep order} of $c$ lists the slices by increasing offset and the sites within a slice in a fixed order. The same definition applies to the whole torus, treated as one cell with no cut and with the first axis chosen to be a longest one.
+\end{definition}
+
+\begin{lemma}[Sweep bands]\label{lem:band}
+Let $c$ be a cell, or the whole torus, in its sweep order, let $P$ be a nonempty proper prefix of the order, and let $t$ be the offset of the first site of $c$ not in $P$. Let $U_P$ be the set of sites of $c$ whose first coordinate is within cyclic distance $b$ of $s_0+t$ or of $s_0$ (the hatched bands of Figure~\ref{fig:skeleton}). If $u\in P$, $w\in c\setminus P$ and $\dist(u,w)\le b$, then $u\in U_P$ or $w\in U_P$. Moreover $|U_P|\le6b\ell^{j-1}$ for a cell and $|U_P|\le6bn/L$ for the whole torus, with $L$ the longest side.
+\end{lemma}
+
+\begin{proof}
+If $u$ or $w$ lies in the slice of offset $t$, it lies in $U_P$. Otherwise $u$ lies in a slice of offset $t'<t$ and $w$ in one of offset $t''>t$, and the first coordinates of $u$ and $w$ are joined by an arc of the cycle $\Z/L_1\Z$ with at most $b$ steps. Suppose first that the first axis is cut. The positions outside the arc $\{s_0,\dots,s_0+m-1\}$ include the $b$ marked positions that precede $s_0$, so an arc with at most $b$ steps between two positions of this arc stays inside it. Inside it the arc runs monotonically from offset $t'$ to offset $t''$ and passes offset $t$, so $u$ is within distance $b$ of the slice of offset $t$. Suppose next that the first axis is not cut, so that $c$ contains the whole cycle. Either the arc runs inside the offsets $t',\dots,t''$ and we conclude as before, or it runs from offset $t''$ through the offsets $m-1$ and $0$ to offset $t'$; then it passes offset $0$, and $u$ is within distance $t'\le b$ of the slice of offset $0$. In all cases $u\in U_P$.
+
+The set $U_P$ is contained in at most $2(2b+1)\le6b$ slices. A slice of a cell has at most $\ell^{j-1}$ sites, since the cell has at most $\ell$ positions along every other axis, and a slice of the whole torus along a longest axis has $n/L$ sites.
+\end{proof}
+
+A set $A$ with $\diam A\le b$ that meets both $P$ and $c\setminus P$ contains such a pair $u,w$, so it meets $U_P$. This is how Lemma~\ref{lem:band} is used: in a Gibbs law, in a code and in a quantum Hamiltonian, only the interactions or checks that meet the moving band of at most $6b\ell^{j-1}$ sites can feel the difference between the swept and the unswept part of a cell. The program of Appendix~\ref{app:programs} checks Lemmas~\ref{lem:partition} and~\ref{lem:band} site by site on two- and three-dimensional tori with cut and uncut axes.

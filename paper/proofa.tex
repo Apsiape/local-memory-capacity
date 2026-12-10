@@ -1,0 +1,286 @@
+\section{Proof of Theorem~\ref*{thm:A}}\label{sec:proofA}
+Throughout this section $K\in\mathcal K(d,q,\theta,b,J)$ acts on a torus $V$ with $n$ sites, $\pi$ is its stationary law, and $L^2(\pi)$ is the space of real functions of a frame with $\langle f,g\rangle=\E_\pi[fg]$ and $\|f\|^2=\langle f,f\rangle$. The operator $K$ acts on functions by $Kf(x)=\sum_yK(x,y)f(y)$ and $K^*$ is its adjoint in $L^2(\pi)$. For a site $i$, $G_i$ is the heat bath at $i$ (Definition~\ref{def:heatbath}): the orthogonal projection onto functions that do not depend on $x_i$, so that $\langle f,(I-G_i)f\rangle=\E_\pi\Var_if$, the mean variance of $f$ when $x_i$ alone is resampled from $\pi(\cdot\mid x_{V\setminus i})$. We put $G=n^{-1}\sum_iG_i$.
+
+\subsection{Synchronous updates contract like a heat bath}
+\begin{lemma}[Comparison]\label{lem:comparison}
+Let $K$ be any PCA (Definition~\ref{def:pca}) with floor $\theta$ and stationary law $\pi$. Then
+\begin{enumerate}[label=\textup{(\alph*)},thm]
+\item every one-site conditional probability $\pi(x_i=a\mid x_{V\setminus i})$ is at least $\theta$;
+\item for every $f\in L^2(\pi)$,
+\[
+ \|f\|^2-\|Kf\|^2\ \ge\ \theta\langle f,(I-G)f\rangle=\frac\theta n\sum_{i\in V}\E_\pi\Var_if;
+\]
+that is, $I-K^*K\succeq\theta(I-G)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $X\sim\pi$ and let $Y$ be drawn from $K(X,\cdot)$, so that $Y\sim\pi$. Given $X$, the letter $Y_i$ is independent of $Y_{V\setminus i}$, so $\P(Y_i=a\mid Y_{V\setminus i})=\E[k_i(a\mid X)\mid Y_{V\setminus i}]\ge\theta$; this is (a). For (b), $\|f\|^2-\|Kf\|^2=\E f(Y)^2-\E\bigl[(\E[f(Y)\mid X])^2\bigr]=\E\Var(f(Y)\mid X)$. Conditioning further on $Y_{V\setminus i}$ does not increase the mean conditional variance, and given $(X,Y_{V\setminus i})$ the letter $Y_i$ has law $k_i(\cdot\mid X)$, which dominates $\theta\,\pi(\cdot\mid Y_{V\setminus i})$ entrywise. Since $\Var_\mu g=\min_c\sum_a\mu(a)(g(a)-c)^2$, a measure that dominates $\theta\nu$ has variance at least $\theta\Var_\nu$. Hence
+\[
+ \E\Var(f(Y)\mid X)\ \ge\ \E\Var\bigl(f(Y)\mid X,Y_{V\setminus i}\bigr)\ \ge\ \theta\,\E\Var_{\pi(\cdot\mid Y_{V\setminus i})}f(\cdot,Y_{V\setminus i})=\theta\,\E_\pi\Var_if ,
+\]
+because $Y_{V\setminus i}$ has the law of $X_{V\setminus i}$ under $\pi$. Averaging over $i$ gives (b).
+\end{proof}
+
+The comparison uses neither reversibility nor locality of the rows. It does use conditional~independence.
+
+\begin{remark}[Conditionally independent writes are needed]\label{rem:coin}
+Let two binary spins be both kept or both flipped according to one fair coin. Each spin is written with probability $1/2$ for each value, the uniform law is stationary, and the parity $x_1x_2$ is preserved exactly, so $\|Kf\|=\|f\|$ for $f=x_1x_2$ while $\langle f,(I-G)f\rangle=\|f\|^2$. Lemma~\ref{lem:comparison}(b) with $\theta=1/2$ fails; the program of Appendix~\ref{app:programs} confirms that the quadratic form takes the value $-1/2$ at $f$.
+\end{remark}
+
+\subsection{Cells forget their interiors}
+From now on $\ell\ge1$ is an integer, $b$ is the interaction diameter of Definition~\ref{def:gibbs}, and $\Sk$ and the cells are those of Lemma~\ref{lem:partition} on $V$ (with $j=d$).
+
+\begin{lemma}[Markov factorization]\label{lem:markov}
+For every word $\xi\in\Sigma^\Sk$ the law ${\pi(\cdot\mid x_\Sk=\xi)}$ is the product over the cells $c$ of laws $\mu_c^\xi$ on $\Sigma^c$. Each $\mu_c^\xi$ is a Gibbs law,
+\[
+ \mu_c^\xi(x_c)\propto\exp\Bigl(-\sum_A\Psi_A(x_{A\cap c})\Bigr),
+\]
+whose interactions $\Psi_A(x_{A\cap c})=\Phi_A((x_c,\xi)_A)$, over the sets $A$ that meet $c$, have $\diam(A\cap c)\le b$ and total oscillation at most $J$ at every site, and its one-site conditional probabilities are at least $\theta$.
+\end{lemma}
+
+\begin{proof}
+Every word $\xi$ has positive probability because $\pi$ has full support. By Lemma~\ref{lem:partition} a set $A$ with $\Phi_A\neq0$ meets at most one cell; once $x_\Sk=\xi$ is fixed, $\Phi_A$ is constant if $A\subseteq\Sk$ and is a function of $x_{A\cap c}$ if $A$ meets the cell $c$. The conditional weight is therefore a product of one factor per cell. Fixing letters cannot increase an oscillation. The one-site conditional of $\mu_c^\xi$ at $i\in c$ given $x_{c\setminus i}$ equals $\pi(x_i\mid x_{V\setminus i})$ for any frame that extends $(\xi,x_c)$, by the product structure, and it is at least $\theta$ by Lemma~\ref{lem:comparison}(a).
+\end{proof}
+
+For a frame $x$ on a set $c$, a prefix $P$ of an order of $c$, and a second frame $y$, write $z=(y_P,x_{c\setminus P})$ and $w=(x_P,y_{c\setminus P})$ for the two splices.
+
+\begin{lemma}[Splice bound]\label{lem:splice}
+Let $\mu(x)\propto\exp(-\sum_A\Psi_A(x_{A\cap c}))$ be a law on $\Sigma^c$, where each $\Psi_A$ depends only on the letters in $A\cap c$, $\diam(A\cap c)\le b$, and the oscillations of the $\Psi_A$ with $i\in A\cap c$ add up to at most $J$ at every site $i$. Suppose that for every proper prefix $P$ of an order of $c$ there is a set $U_P$ with $|U_P|\le u$ that meets $A\cap c$ for every $A$ with $\Psi_A\neq0$ such that $A\cap c$ meets both $P$ and $c\setminus P$. Then $\mu(x)\mu(y)\le e^{2uJ}\mu(z)\mu(w)$ for all $x$, $y$ and every prefix $P$.
+\end{lemma}
+
+\begin{proof}
+Write $A_c=A\cap c$. The normalizations cancel and
+\[
+ \log\frac{\mu(x)\mu(y)}{\mu(z)\mu(w)}=\sum_A\bigl[\Psi_A(z_{A_c})+\Psi_A(w_{A_c})-\Psi_A(x_{A_c})-\Psi_A(y_{A_c})\bigr].
+\]
+If $A_c\subseteq P$ then $z_{A_c}=y_{A_c}$ and $w_{A_c}=x_{A_c}$; if $A_c\subseteq c\setminus P$ then $z_{A_c}=x_{A_c}$ and $w_{A_c}=y_{A_c}$; in both cases the term vanishes. Every other term is at most $2\osc\Psi_A$, and the sets $A_c$ concerned meet $U_P$, so the sum is at most ${2\sum_{i\in U_P}\sum_{A:\,i\in A_c}\osc\Psi_A\le2uJ}$.
+\end{proof}
+
+By Lemma~\ref{lem:band}, the hypothesis holds for every cell in its sweep order with $u=6b\ell^{d-1}$, since a set $A\cap c$ of diameter at most $b$ that meets both $P$ and $c\setminus P$ contains a pair of sites as in that lemma, and for the whole torus in its sweep order with $u=6bn/L$. With the constant $a=12bJ$ of \eqref{eq:constants}, Lemmas~\ref{lem:markov} and~\ref{lem:splice} give, for every cell $c$, word $\xi$ and sweep prefix $P$,
+\begin{equation}\label{eq:cellsplice}
+ \mu_c^\xi(x)\,\mu_c^\xi(y)\ \le\ e^{a\ell^{d-1}}\,\mu_c^\xi(z)\,\mu_c^\xi(w).
+\end{equation}
+
+\begin{lemma}[Canonical paths]\label{lem:canonical}
+Let $\mu$ be a law on $\Sigma^c$, $|c|=v$, whose one-site conditional probabilities are at least $\theta$, and suppose that $\mu(x)\mu(y)\le e^{\Gamma}\mu(z)\mu(w)$ for all $x,y$ and every prefix of an order of $c$. Then for every function $f$ on $\Sigma^c$
+\[
+ \Var_\mu f\ \le\ v\,\theta^{-1}e^{\Gamma}\sum_{i\in c}\E_\mu\Var_if .
+\]
+\end{lemma}
+
+\begin{proof}
+This is the canonical-path method with the cutwidth estimate of \cite[Proposition~1.1]{bkmp05}; we give the short argument. For frames $x,y$ let $\gamma_{xy}$ be the path that replaces the letters of $x$ by those of $y$ one site at a time in the given order, skipping sites where they agree; it has at most $v$ steps. A step $e=(z,z')$ changes one site $i$; the sites before $i$ form a prefix $P$, and $z=(y_P,x_{c\setminus P})$. Given the step, the pair $(x,y)$ is determined by the complementary splice $w=(x_P,y_{c\setminus P})$, since $x=(w_P,z_{c\setminus P})$ and $y=(z_P,w_{c\setminus P})$. Hence
+\[
+ \sum_{(x,y):\,e\in\gamma_{xy}}\mu(x)\mu(y)\,|\gamma_{xy}|\ \le\ v\,e^{\Gamma}\mu(z)\sum_w\mu(w)\le v\,e^{\Gamma}\mu(z).
+\]
+Write $\nabla_ef=f(z')-f(z)$. By the Cauchy--Schwarz inequality along each path,
+\begin{align*}
+ \Var_\mu f&=\tfrac12\sum_{x,y}\mu(x)\mu(y)(f(x)-f(y))^2\le\tfrac12\sum_{x,y}\mu(x)\mu(y)|\gamma_{xy}|\sum_{e\in\gamma_{xy}}(\nabla_ef)^2\\
+ &\le\tfrac12 v\,e^{\Gamma}\sum_e\mu(z_e)(\nabla_ef)^2,
+\end{align*}
+the last sum running over all ordered pairs $(z,z')$ that differ at one site. For such a pair, changing site $i$, the heat-bath flow $\mu(z)\mu(z'_i\mid z_{c\setminus i})$ is at least $\theta\mu(z)$, and
+\[
+ \sum_e\mu(z_e)\mu(z'_{e,i}\mid z_{e,c\setminus i})(\nabla_ef)^2=2\sum_{i\in c}\E_\mu\Var_if.
+\]
+Combining the three displays proves the claim.
+\end{proof}
+
+We use the Efron--Stein inequality \cite{efronstein81,steele86}: if $Z_1,\dots,Z_m$ are independent and $g$ is a function of them, then $\Var g\le\sum_j\E\Var_jg$, where $\Var_jg$ is the variance of $g$ in $Z_j$ with the other variables fixed. (Reveal $Z_1,\dots,Z_m$ in turn; the variance is the sum of the mean squares of the martingale increments $\E[g\mid Z_{\le j}]-\E[g\mid Z_{<j}]$, and by conditional Jensen the $j$-th of them is at most $\E\Var_jg$.)
+
+\begin{lemma}[Functions orthogonal to the skeleton]\label{lem:skeleton}
+If $f\in L^2(\pi)$ satisfies $\E_\pi[f\mid x_\Sk]=0$, then
+\[
+ \|f\|^2\ \le\ \ell^d\,\theta^{-1}e^{a\ell^{d-1}}\sum_{i\notin\Sk}\E_\pi\Var_if .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\E_\pi[f\mid x_\Sk]=0$, $\|f\|^2=\E_\pi\Var(f\mid x_\Sk)$. Given $x_\Sk=\xi$ the cells are independent with laws $\mu_c^\xi$ (Lemma~\ref{lem:markov}), so by the Efron--Stein inequality $\Var(f\mid\xi)\le\sum_c\E\Var_cf$, where $\Var_cf$ is the variance in the letters of $c$ with $\xi$ and the other cells fixed, that is, under $\mu_c^\xi$. Lemma~\ref{lem:canonical} with \eqref{eq:cellsplice} and $v\le\ell^d$ bounds $\Var_cf$ by $\ell^d\theta^{-1}e^{a\ell^{d-1}}\sum_{i\in c}\E_{\mu_c^\xi}\Var_if$, where the one-site variances are taken under the conditionals of $\mu_c^\xi$, which are those of $\pi$. Summing over the cells and averaging over $\xi$ proves the claim.
+\end{proof}
+
+\subsection{Few slow singular values}
+Let $L^2_0(\pi)$ be the space of functions of mean zero. Since $K1=1$ and $K^*1=1$ (stationarity), $K$ maps $L^2_0(\pi)$ into itself; write $K_0$ for the restriction.
+
+\begin{lemma}[Slow modes]\label{lem:count}
+Put $\lambda=\theta^2e^{-a\ell^{d-1}}/(n\ell^d)$. Then $\|Kf\|^2\le(1-\lambda)\|f\|^2$ whenever $\E_\pi[f\mid x_\Sk]=0$, and $K_0$ has at most $q^{|\Sk|}-1$ singular values larger than $\sqrt{1-\lambda}$.
+\end{lemma}
+
+\begin{proof}
+For such $f$, Lemma~\ref{lem:comparison}(b) and Lemma~\ref{lem:skeleton} give
+\[
+ \|f\|^2-\|Kf\|^2\ \ge\ \frac\theta n\sum_{i\notin\Sk}\E_\pi\Var_if\ \ge\ \lambda\|f\|^2.
+\]
+The functions of $x_\Sk$ form a space of dimension $q^{|\Sk|}$, because every word on $\Sk$ has positive probability, and it contains the constants. Its orthogonal complement $W_\Sk$, the space of functions with $\E_\pi[f\mid x_\Sk]=0$, therefore has codimension $q^{|\Sk|}-1$ in $L^2_0(\pi)$. By the min--max principle for $K_0^*K_0$, at most $q^{|\Sk|}-1$ of its eigenvalues exceed $1-\lambda$.
+\end{proof}
+
+The count concerns singular values, not eigenvalues. A synchronous update can have eigenvalues close to $-1$: if site~1 copies site~2 with spin correlation $u$ and site~2 copies site~1 with correlation $v$, the mean-zero eigenvalues on the two spins are $\pm\sqrt{uv}$, and the alternating mode is as slow as the symmetric one. A single slow singular value also does not control~powers.
+
+\begin{remark}[Singular values of powers]\label{rem:nonnormal}
+For the two-site chain just described with ${(u,v)=(3/4,1/4)}$, which has floor $1/8$ and the uniform stationary law, the singular values of $K_0$ are $3/4,1/4,3/16$ and those of $K_0^2$ are $3/16,3/16,9/256$. The second singular value of $K_0^2$ is $3/16>(1/4)^2$, so the second singular value of a power is not the power of the second singular value. Appendix~\ref{app:programs} checks these values exactly.
+\end{remark}
+
+Exterior powers provide the control that is needed. For an operator $B$ on a finite-dimensional inner-product space with singular values $\sigma_1\ge\sigma_2\ge\dots$, and every operator $B'$ on that space, the $p$-th exterior powers satisfy
+\[
+ \|\Lambda^pB\|=\sigma_1\cdots\sigma_p,\qquad\Lambda^p(BB')=\Lambda^pB\,\Lambda^pB'.
+\]
+The first holds because, in a singular-vector basis, $\Lambda^pB$ is a unitary times a diagonal operator whose entries are the products of $p$ distinct singular values, times a unitary \cite[Section~I.5]{bhatia97}.
+
+\begin{lemma}[Low rank of powers]\label{lem:powers}
+Let $B$ be a contraction with at most $s$ singular values larger than $\rho\in[0,1)$. Then for every $T\ge1$ the $(2s+1)$-st singular value of $B^T$ is at most $\rho^{T/2}$, if it exists.
+\end{lemma}
+
+\begin{proof}
+Let $p=2s+1$, so that $p-s\ge p/2$. Then
+\begin{align*}
+ \sigma_p(B^T)^p&\le\prod_{i\le p}\sigma_i(B^T)=\|\Lambda^p(B^T)\|=\|(\Lambda^pB)^T\|\\
+ &\le\|\Lambda^pB\|^T=\Bigl(\prod_{i\le p}\sigma_i(B)\Bigr)^T\le\rho^{T(p-s)}\le\rho^{Tp/2},
+\end{align*}
+since at most $s$ factors exceed $\rho$ and none exceeds $1$.
+\end{proof}
+
+\subsection{A stochastic channel of low rank}
+\begin{lemma}[Truncation]\label{lem:channel}
+Let $T\ge1$ and $\eta=\theta^{-n}e^{-\lambda T/4}$. There is a stochastic matrix $W$ on $\Sigma^V$ with $\rank W\le2q^{|\Sk|}-1$ such that every row $W(x,\cdot)$ is within total-variation distance $3\eta/(2(1+\eta))\le3\eta/2$ of $K^T(x,\cdot)$. If $\lambda T/4\ge n\log(1/\theta)+\log36$, this distance is less~than~$1/24$.
+\end{lemma}
+
+\begin{proof}
+Let $s=q^{|\Sk|}-1$. By Lemmas~\ref{lem:count} and~\ref{lem:powers} with $\rho=\sqrt{1-\lambda}$, the $(2s+1)$-st singular value of $K_0^T$ is at most $(1-\lambda)^{T/4}\le e^{-\lambda T/4}=:\eps$. Let $A$ be the operator that is the identity on the constants and, on $L^2_0(\pi)$, the truncation of the singular-value decomposition of $K_0^T$ to its $2s$ largest terms (or all of them, if there are fewer). Then $\rank A\le2s+1$, $\|K^T-A\|_{2\to2}\le\eps$, $A1=1$ and $A^*1=1$. Write $A(x,y)$ for the kernel of $A$, so that $Af(x)=\sum_yA(x,y)f(y)$; its rows sum to one, and $\sum_x\pi(x)A(x,y)=\pi(y)$. For frames $x,y$, testing $K^T-A$ against the indicator of $y$ and the point evaluation at $x$ gives
+\[
+ |K^T(x,y)-A(x,y)|\le\eps\,\sqrt{\pi(y)/\pi(x)}\le\eps\,\theta^{-n}\pi(y),
+\]
+because $\pi(x)\pi(y)\ge\theta^{2n}$ (Definition~\ref{def:pca}), $\|\one_y\|=\pi(y)^{1/2}$, and evaluation at $x$ has norm $\pi(x)^{-1/2}$. Thus $|K^T(x,y)-A(x,y)|\le\eta\pi(y)$ with $\eta=\eps\theta^{-n}$. Put $W=(A+\eta\Pi)/(1+\eta)$ with $\Pi(x,y)=\pi(y)$. Then $W(x,y)\ge(K^T(x,y)-\eta\pi(y)+\eta\pi(y))/(1+\eta)\ge0$, the rows of $W$ sum to one, and $\rank W\le\rank A$, because $\Pi$ is the projection onto the constants, on which $A$ already acts. Finally
+\begin{align*}
+ \tfrac12\sum_y|W(x,y)-K^T(x,y)|&\le\frac{\tfrac12\sum_y|A(x,y)-K^T(x,y)|+\eta\,\tfrac12\sum_y|\pi(y)-K^T(x,y)|}{1+\eta}\\
+ &\le\frac{3\eta}{2(1+\eta)} .
+\end{align*}
+The right side increases with $\eta$, and the extra hypothesis gives $\eta\le1/36$, where the right side is $(1/24)(36/37)<1/24$.
+\end{proof}
+
+The repair by $\eta\Pi$ is needed: truncating a stochastic matrix in its singular-value decomposition can create negative entries.
+
+\begin{remark}[A signed truncation]\label{rem:signed}
+On three letters with the uniform law let $u=(1,-1,0)/\sqrt2$ and $v=(1,1,-2)/\sqrt6$. The symmetric matrix $\tfrac13\one\one^{\top}+\tfrac34uu^{\top}+\tfrac12vv^{\top}$ is a channel with positive entries; its $(1,2)$ entry is $1/24$, and dropping the term $\tfrac12vv^{\top}$ turns it into $-1/24$.
+\end{remark}
+
+\subsection{Rank, information and recovered bits}
+\begin{lemma}[Rank bound]\label{lem:rank}
+Let $V$ be a stochastic matrix from a finite input set to a finite output set, and let $X$ have law $p$ and $Y$ be drawn from $V(X,\cdot)$. Then $I(X;Y)\le\log\rank V$.
+\end{lemma}
+
+\begin{proof}
+That a channel of rank $r$ has capacity at most $\log r$ is due to Shannon \cite{shannon57}; here is a two-line proof for each input law. Restrict to inputs and outputs of positive probability, let ${u_y=\sum_xp_xV(x,y)}$, and let $M_{xy}=\sqrt{p_x}\,V(x,y)/\sqrt{u_y}$. In orthonormal coordinates ${a_y=\sqrt{u_y}g(y)}$ and $b_x=\sqrt{p_x}\,\E[g(Y)\mid X=x]$, the matrix $M$ maps $a$ to $b$, that is, it represents the conditional expectation from functions of $Y$ to functions of $X$; by conditional Jensen it is a contraction. Hence $\|M\|_{\mathrm F}^2\le\rank M\le\rank V$. By concavity of the logarithm,
+\[
+ I(X;Y)=\sum_{x,y}p_xV(x,y)\log\frac{V(x,y)}{u_y}\le\log\sum_{x,y}p_xV(x,y)\frac{V(x,y)}{u_y}=\log\|M\|_{\mathrm F}^2\le\log\rank V.\qedhere
+\]
+\end{proof}
+
+The rank is the ordinary linear rank: the rows of $V$ need not be mixtures of $\rank V$ fixed rows. Appendix~\ref{app:programs} checks the inequalities $\|M\|_{\mathrm F}^2\le\rank V$ exactly on random channels whose rows lie on the boundary of positivity in a low-dimensional space.
+
+\begin{lemma}[Recovered bits carry information]\label{lem:fano}
+If a reader recovers every bit of a uniform message $M\in\{0,1\}^k$ from $Y$ with error at most $\eps\le1/2$, then $(\log2-h(\eps))\,k\le I(M;Y)$.
+\end{lemma}
+
+\begin{proof}
+The reader sees $Y$ and independent randomness, so $M_j\to Y\to\widehat M_j$ is a Markov chain and $H(M_j\mid Y)\le H(M_j\mid\widehat M_j)$. Given $\widehat M_j$, the bit $M_j$ is determined by the error indicator, so $H(M_j\mid\widehat M_j)\le h(\P(\widehat M_j\ne M_j))\le h(\eps)$. By subadditivity of conditional entropy, $I(M;Y)=k\log2-H(M\mid Y)\ge k\log2-\sum_jH(M_j\mid Y)\ge(\log2-h(\eps))k$.
+\end{proof}
+
+The reader may not see the initial frame. A reader that did could read the encoding even when every site is refreshed at every step.
+
+To bound the mutual information itself we compare two channels whose rows are close. We use Fano's inequality \cite[Theorem~2.10.1]{ct06}, with $U'$ as the estimate of $U$: if $U$ and $U'$ take values in a set of $N$ elements, then $H(U\mid U')\le h(\P(U\ne U'))+\P(U\ne U')\log N$.
+
+\begin{lemma}[Continuity of mutual information]\label{lem:continuity}
+Let $\tau\in[0,1/2]$. Let $V$ and $W$ be stochastic matrices from a finite input set to a set of $N\ge2$ outputs, and suppose that every row $V(x,\cdot)$ is within total-variation distance $\tau$ of $W(x,\cdot)$. Then for every input law, $|I_V(X;Y)-I_W(X;Y)|\le2\tau\log N+2h(\tau)$, where $I_V$ and $I_W$ are the mutual informations of the two channels.
+\end{lemma}
+
+\begin{proof}
+Let $g(s)=s\log N+h(s)$, so that $g'(s)=\log N+\log((1-s)/s)$; $g$ increases on $[0,1/2]$, since $g'\ge0$ there. For two laws $P,Q$ on the outputs at total-variation distance $s\le1/2$, take a maximal coupling $(U,U')$, with $U\sim P$, $U'\sim Q$ and $\P(U\ne U')=s$. Then
+\[
+ H(U)\le H(U,U')=H(U')+H(U\mid U')\le H(U')+g(s)
+\]
+by Fano's inequality, and symmetrically, so $|H(P)-H(Q)|\le g(s)\le g(\tau)$. With $p$ the input law and $pV$ the output law, write ${I_V=H(pV)-\sum_xp_xH(V(x,\cdot))}$, and likewise for $W$. The output laws are within distance $\sum_xp_x\TV(V(x,\cdot),W(x,\cdot))\le\tau$, and the rows are within $\tau$ for every $x$, so each of the two terms changes by at most $g(\tau)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref*{thm:A}(i) and (ii)}
+Let $\mathcal L=\log(T+2)$ and $p=d-1$, and suppose $\mathcal L\ge A_0\log(n+2)$. Since $\log(n+2)\ge\log3$, the definition \eqref{eq:constants} of $A_0$ gives three facts: $\mathcal L\ge4B$;
+\[
+ \mathcal L/2\ \ge\ 2\log(n+2)+2B+\log(2C_0)\ \ge\ 2\log n+\log C_0+\log2 ;
+\]
+and $T+2\ge3^4$, so $T\ge2$ and $\log T\ge\mathcal L-\log2$.
+
+Let $\ell=\lfloor(\mathcal L/(4B))^{1/p}\rfloor$. Then $\ell\ge1$, $\ell\ge\frac12(\mathcal L/(4B))^{1/p}$ and $B\ell^p\le\mathcal L/4$. We have ${\ell^d\le e^{d\ell^p}}$, since ${\log\ell\le\ell-1<\ell^p}$, and with $n\log(1/\theta)+\log36\le n(\log(1/\theta)+\log36)$,
+\[
+ \frac4\lambda\bigl(n\log(1/\theta)+\log36\bigr)\le C_0\,n^2\ell^de^{a\ell^p}\le C_0\,n^2e^{B\ell^p}\le C_0\,n^2e^{\mathcal L/4}\le e^{3\mathcal L/4-\log2}\le T.
+\]
+So Lemma~\ref{lem:channel} applies. Replacing $K^T$ by $W$ changes the law of $X_T$ given each message by at most $1/24$ in total variation, so every bit is recovered under $W$ with error at most $1/3+1/24=3/8$. The channel from $M$ to the frame under $W$ is the encoder matrix times $W$, of rank at most $\rank W\le2q^{|\Sk|}-1$. Lemmas~\ref{lem:fano} and~\ref{lem:rank} give
+\[
+ c_*\,k\ \le\ \log(2q^{|\Sk|}-1)\ \le\ 2|\Sk|\log q,
+\]
+where the last step holds for $|\Sk|=0$ trivially and for $|\Sk|\ge1$ because $\log2\le|\Sk|\log q$. By Lemma~\ref{lem:partition}, $|\Sk|\le2dbn/\ell\le4db\,(4B)^{1/p}\,n\,\mathcal L^{-1/p}$, which proves (i) with $C_1$ as in \eqref{eq:constants}.
+
+For (ii), Lemma~\ref{lem:fano} with $\eps=1/3$ and $I(M;X_T)\le H(X_T)\le n\log q$ give, at every time,
+\[
+ k\ \le\ \frac{n\log q}{\log2-h(1/3)}\ \le\ \frac{n\log q}{c_*}.
+\]
+Hence, using (i) when $\mathcal L\ge A_0\log(n+2)$,
+\[
+ k\mathcal L^{1/p}\ \le\ \begin{cases}(n\log q/c_*)A_0^{1/p}(\log(n+2))^{1/p}&\text{if }\mathcal L<A_0\log(n+2),\\ C_1n\le C_1n(\log(n+2))^{1/p}&\text{otherwise.}\end{cases}
+\]
+This proves (ii). \qed
+\medskip
+
+The constant $C_1$ does not depend on the aspect ratio of the torus. When $\ell$ is at least every side, no axis is cut, $\Sk=\emptyset$, and (i) gives $k=0$: the approximating channel $W$ has identical rows, and its row distance from $K^T$, less than $1/24$, excludes recovery of a bit with error at most $1/3$. In the same regime the information capacity of $K^T$ is at most the error term of (iv). Part~(iii) gives the same conclusion with a better time.
+
+\subsection{Proof of Theorem~\ref*{thm:A}(iii): the surface endpoint}
+Treat the whole torus as one cell in its sweep order along a longest axis. By Lemmas~\ref{lem:band} and~\ref{lem:splice}, $\pi(x)\pi(y)\le e^{12bJn/L}\pi(z)\pi(w)$ for every prefix, and Lemma~\ref{lem:canonical} with $v=n$ gives $\Var_\pi f\le n\theta^{-1}e^{12bJn/L}\sum_i\E_\pi\Var_if$. With Lemma~\ref{lem:comparison}(b), $\|Kf\|^2\le(1-g)\|f\|^2$ on $L^2_0(\pi)$, where $g=\theta^2e^{-12bJn/L}/n^2$; the same holds for $K^*$. For a law $\nu$ of the initial frame let $h_\nu=d\nu/d\pi$; then $\|h_\nu-1\|\le\|h_\nu\|\le\theta^{-n/2}$ because $\sum_x\nu(x)^2\le1$ and $\pi\ge\theta^n$, and the density of $\nu K^T$ is $(K^*)^Th_\nu$. Hence
+\[
+ \TV(\nu K^T,\pi)\le\tfrac12\bigl\|(K^*)^T(h_\nu-1)\bigr\|\le\tfrac12\,\theta^{-n/2}e^{-gT/2}.
+\]
+If one bit is recovered with error at most $1/3$, the two laws of $X_T$ given $M_j=0$ and given $M_j=1$ are at total-variation distance at least $1/3$, because the two conditional error probabilities sum to at most $2/3$. Both laws have the form $\nu K^T$, so $\theta^{-n/2}e^{-gT/2}\ge1/3$, hence
+\[
+ T\le\frac{n\log(1/\theta)+2\log3}{g}\le n^3\theta^{-2}e^{12bJn/L}\bigl(\log(1/\theta)+2\log3\bigr).
+\]
+For $T\ge1$ we have $\log(T+2)\le\log T+\log3$, which gives (iii); for $T=0$ it holds because $C_3\ge\log2$. On a cube $n/L=L^{d-1}$ and $\log(n+2)\le d\log(L+2)$. \qed
+
+\subsection{Proof of Theorem~\ref*{thm:A}(iv): the information capacity}
+Let $\mathcal L=\log(T+2)\ge A_0\log(n+2)$, let $p=d-1$ and $\ell$ be as in the proof of (i), and let $X_0$ have any law. The facts collected there give $B\ell^p\le\mathcal L/4$, $T\ge e^{\mathcal L}/2$ and
+\[
+ e^{\mathcal L/2}\ \ge\ 2C_0n^2\ =\ 8\theta^{-2}(\log(1/\theta)+\log36)\,n^2.
+\]
+Since $\ell^de^{a\ell^p}\le e^{B\ell^p}\le e^{\mathcal L/4}$, we have $\lambda\ge\theta^2e^{-\mathcal L/4}/n$, and therefore
+\[
+ \frac{\lambda T}4\ \ge\ \frac{\theta^2e^{3\mathcal L/4}}{8n}\ =\ \frac{\theta^2e^{\mathcal L/4}e^{\mathcal L/2}}{8n}\ \ge\ e^{\mathcal L/4}\,n\,\bigl(\log(1/\theta)+\log36\bigr).
+\]
+With $x=n(T+2)^{1/4}=ne^{\mathcal L/4}$, the quantity $\eta=\theta^{-n}e^{-\lambda T/4}$ of Lemma~\ref{lem:channel} satisfies
+\[
+ \eta\le\exp\bigl(n\log(1/\theta)-x\log(1/\theta)-x\log36\bigr)\le36^{-x},
+\]
+because $x\ge n$. Lemma~\ref{lem:channel} gives a stochastic $W$ of rank at most $2q^{|\Sk|}-1$ whose rows are within total-variation distance $\tau\le\frac32\,36^{-x}\le\frac12$ of those of $K^T$. Let $Y$ be drawn from $W(X_0,\cdot)$. By Lemma~\ref{lem:rank} and the count of $|\Sk|$ in the proof of (i),
+\[
+ I(X_0;Y)\le\log(2q^{|\Sk|}-1)\le2|\Sk|\log q\le8db\,(4B)^{1/p}\log q\;n\,\mathcal L^{-1/p}=c_*C_1\,n\,\mathcal L^{-1/p}.
+\]
+By Lemma~\ref{lem:continuity} with $N=q^n$,
+\[
+ I(X_0;X_T)\le I(X_0;Y)+2\tau n\log q+2h(\tau).
+\]
+Since $-(1-\tau)\log(1-\tau)\le\tau$, $h(\tau)\le\tau(1+\log(1/\tau))$, so the error is at most $2\tau(a'+\log(1/\tau))$ with $a'=1+n\log q$. This function of $\tau$ increases on $(0,1]$ because $a'\ge1$, so it is at most its value at $\tau=\frac32\,36^{-x}$, which is $3\cdot36^{-x}\bigl(1+n\log q+x\log36-\log\tfrac32\bigr)\le3\,(1+x\log(36q))\,36^{-x}$, using $n\le x$. This proves (iv). If $\Sk=\emptyset$, then $W$ has rank one, $I(X_0;Y)=0$, and $I(X_0;X_T)$ is at most the error term alone. Since every encoder writes some law of $X_0$, data processing gives $I(M;X_T)\le I(X_0;X_T)$, so (iv) also bounds the information that any encoder can pass to time $T$. \qed
+
+\subsection{Proof of Theorem~\ref*{thm:A}(v): heat-bath dynamics}
+Let $\pi$ be $(b,J)$-Gibbs and $\delta=e^{-J}/q$ as in \eqref{eq:delta}. The one-site conditionals of $\pi$ are at least $\delta$, so Lemmas~\ref{lem:markov}, \ref{lem:canonical} and~\ref{lem:skeleton} hold with $\delta$ in place of $\theta$, and $\pi\ge\delta^n$ by multiplying conditional probabilities along any order of the sites. The generator $\cD=\sum_i(I-G_i)$ is self-adjoint and nonnegative, $\cD1=0$, and
+\[
+ \langle f,\cD f\rangle=\sum_i\E_\pi\Var_if .
+\]
+By Lemma~\ref{lem:skeleton}, $\langle f,\cD f\rangle\ge\mu_\ell\|f\|^2$ on $W_\Sk$ with $\mu_\ell=\delta e^{-a\ell^{d-1}}/\ell^d$, so at most $q^{|\Sk|}$ eigenvalues of $\cD$ lie below $\mu_\ell$, the eigenvalue $0$ of the constants among them. Let $A_T$ be $e^{-T\cD}$ restricted to the span of their eigenvectors. Then $\rank A_T\le q^{|\Sk|}$, $\|e^{-T\cD}-A_T\|\le e^{-T\mu_\ell}$ and ${A_T1=A_T^*1=1}$, and the proof of Lemma~\ref{lem:channel} gives a stochastic $W$ of rank at most $q^{|\Sk|}$ within total variation $1/24$ of $e^{-T\cD}$ once $T\mu_\ell\ge n\log(1/\delta)+\log36$. This time condition has the form $T\ge C_0'\,n\,\ell^de^{a\ell^{d-1}}$, with $C_0'=\delta^{-1}(\log(1/\delta)+\log36)$, and the choice of $\ell$ in the proof of (i), with $C_0'$ in place of $C_0$ in the definition of $A_0$, gives (i) and (ii) with constants depending on $(d,q,b,J)$. For (iv), the same choice gives $\mu_\ell\ge\delta e^{-\mathcal L/4}$, $T\ge e^{\mathcal L}/2$ and $e^{\mathcal L/2}\ge2C_0'n$, hence
+\[
+ T\mu_\ell\ \ge\ \delta e^{3\mathcal L/4}/2\ \ge\ e^{\mathcal L/4}n(\log(1/\delta)+\log36);
+\]
+so $\eta=\delta^{-n}e^{-T\mu_\ell}\le36^{-x}$, the rows of $W$ are within $\frac32\,36^{-x}$ of those of $e^{-T\cD}$, Lemma~\ref{lem:rank} bounds the mutual information under $W$ by $|\Sk|\log q$, and Lemma~\ref{lem:continuity} adds the same error term as in the proof of (iv). For (iii), the whole-torus sweep gives $\langle f,\cD f\rangle\ge\delta e^{-12bJn/L}n^{-1}\|f\|^2$ on $L_0^2(\pi)$, and the argument above gives $\log(T+2)\le12bJn/L+2\log(n+2)+C$.
+
+For $n$ spins at density at most $g$ on a finite set $\Lambda\subset\Z^d$, enclose $\Lambda$ in a box with an empty margin wider than $b$ and make the box periodic; this changes no interaction. Translate the cell partition of Definition~\ref{def:partition} by a uniformly random vector along each axis. A lattice position is marked on axis $i$ with probability at most $2b/\ell$, so the expected number of spins in $\Sk$ is at most $2dbn/\ell$, and some translation has $|\Sk|\le2dbn/\ell$ spins. A cell then contains at most $g\ell^d$ spins and a sweep band at most $6bg\ell^{d-1}$, so the argument above runs with $a=12bgJ$ and $\ell^d$ replaced by $g\ell^d$, for (i), (ii) and (iv). \qed
+
+\begin{remark}[The random-scan chain]\label{rem:randomscan}
+The random-scan chain $G=I-\cD/n$ of Definition~\ref{def:heatbath} has its spectrum in $[0,1]$, since it is an average of orthogonal projections. Truncating $G^t$ to the eigenvalues of $\cD$ below $\mu_\ell$ leaves an error at most $(1-\mu_\ell/n)^t\le e^{-t\mu_\ell/n}$, so the proof of (v) applies to $t$ steps of $G$ with $T=t/n$, including the bound on the information capacity. This is the time scale of \cite{gbp21}, whose chain is $G$ for the Ising model on a $\sqrt n\times\sqrt n$ grid.
+\end{remark}
+
+\subsection{Proof of Corollary~\ref*{cor:states}}
+Let $\mathcal L\ge A_0\log(n+2)$ and let $W$ be the channel of Lemma~\ref{lem:channel}, with $\ell$ chosen as in the proof of (i). Under $W$ the reader identifies a uniform index with probability at least $2/3-1/24=5/8$. If $\Sk=\emptyset$, then $W$ has rank one, its output does not depend on the index, and the success probability is at most $1/M_T$; hence $M_T=1$. If $|\Sk|\ge1$, Fano's inequality gives $H(\text{index}\mid\text{output})\le\log2+\tfrac38\log M_T$, so the mutual information under $W$ is at least $\tfrac58\log M_T-\log2$, and Lemma~\ref{lem:rank} bounds it by $\log(2q^{|\Sk|})\le\log2+|\Sk|\log q$. Thus $\tfrac58\log M_T\le2\log2+|\Sk|\log q\le3|\Sk|\log q$, and $|\Sk|\le4db(4B)^{1/p}n\mathcal L^{-1/p}=\tfrac12c_*C_1n\mathcal L^{-1/p}/\log q$ gives the claim. \qed

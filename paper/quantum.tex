@@ -1,0 +1,168 @@
+\section[Passive quantum memories:\texorpdfstring{\protect\newline}{ }proof of Theorem~\ref*{thm:C}]{Passive quantum memories: proof of Theorem~\ref*{thm:C}}\label{sec:quantum}
+The proof follows the four steps of Section~\ref{sec:proofA}. Functions of the frame become operators, the $L^2(\pi)$ product becomes the weighted product of the Gibbs state, conditional expectations become commuting weighted projections, and the rank bound becomes a bound on the Holevo information of states in a low-dimensional span. We keep the notation of Theorem~\ref{thm:C}: $\rho=e^{-\beta H}/\tr e^{-\beta H}$, and for operators $X,Y$ on the lattice
+\[
+ \langle X,Y\rangle_\rho=\tr(\rho X^\dagger Y),\qquad\|X\|_\rho^2=\langle X,X\rangle_\rho .
+\]
+For $U\subseteq V$, $\cB(U)$ is the algebra of operators acting on $U$, and $\I_U\otimes\cB(U^{\mathrm c})$ the algebra of operators acting trivially on $U$. For a state $\sigma$ of full rank, $\dist_\sigma(X,\mathcal Y)$ is the distance in $\|\cdot\|_\sigma$ from $X$ to a subspace $\mathcal Y$. Constants $C$ depend only on $d,q,b,J,\beta,\gamma_0$ and the basis $(F_\alpha)$.
+
+\subsection{The Davies form dominates local commutators}
+\begin{lemma}[Davies form]\label{lem:davies}
+The following hold.
+\begin{enumerate}[label=\textup{(\alph*)},thm]
+\item Each Bohr component $F_{i,\alpha,\omega}$ is supported in the set $B_i$ of sites within distance $b$ of $i$, and at most $N_\omega=q^{2(2b+1)^d}$ frequencies $\omega$ occur for each $(i,\alpha)$.
+\item $\cD$ is self-adjoint for $\langle\cdot,\cdot\rangle_\rho$, and $2\langle X,-\cD X\rangle_\rho=\sum_{i,\alpha,\omega}\gamma_{i,\alpha}(\omega)\,\|[F_{i,\alpha,\omega},X]\|_\rho^2$.
+\item $\cD$ commutes with $X\mapsto[H,X]$ and with $X\mapsto X^\dagger$, and $X\mapsto e^{itH}Xe^{-itH}$ is unitary for $\langle\cdot,\cdot\rangle_\rho$.
+\item For every $U\subseteq V$, the local commutator form $\cQ_{\rho,U}(X)=\sum_{i\in U,\alpha}\|[F_{i,\alpha},X]\|_\rho^2$ satisfies $\cQ_{\rho,V}(X)\le(2N_\omega/\gamma_0)\,\langle X,-\cD X\rangle_\rho$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $H_i$ be the sum of the terms $h_A$ with $A\ni i$, supported in $B_i$. The other terms commute with $H_i$, because all terms commute, and with $F_{i,\alpha}$, because their supports are disjoint from $\{i\}$; so $e^{itH}F_{i,\alpha}e^{-itH}=e^{itH_i}F_{i,\alpha}e^{-itH_i}$. The Fourier components in $t$ are therefore those of the right side: they are supported in $B_i$, and their frequencies are differences of eigenvalues of $H_i$, at most $N_\omega$ of them.
+
+(b) Write $S_\omega=F_{i,\alpha,\omega}$ and $\gamma=\gamma_{i,\alpha}$. From $[H,S_\omega]=-\omega S_\omega$ we get $\rho S_\omega=e^{\beta\omega}S_\omega\rho$, and ${S_\omega^\dagger=S_{-\omega}}$ because $F_{i,\alpha}$ is Hermitian. Each term of \eqref{eq:davies} equals $\frac12S_\omega^\dagger[X,S_\omega]+\frac12[S_\omega^\dagger,X]S_\omega$. For operators $X,Y$, cyclicity and $S_\omega\rho=e^{-\beta\omega}\rho S_\omega$ give $\tr(\rho Y^\dagger[S_\omega^\dagger,X]S_\omega)=e^{-\beta\omega}\tr(\rho S_\omega Y^\dagger[S_\omega^\dagger,X])$. Since ${\gamma(-\omega)=e^{-\beta\omega}\gamma(\omega)}$, pairing this term at frequency $\omega$ with the first term at frequency $-\omega$ gives
+\begin{align*}
+ \gamma(-\omega)\Bigl[\tr\bigl(\rho Y^\dagger S_\omega[X,S_\omega^\dagger]\bigr)+\tr\bigl(\rho S_\omega Y^\dagger[S_\omega^\dagger,X]\bigr)\Bigr]&=\gamma(-\omega)\tr\bigl(\rho[Y^\dagger,S_\omega][X,S_\omega^\dagger]\bigr)\\
+ &=-\gamma(-\omega)\langle[S_{-\omega},Y],[S_{-\omega},X]\rangle_\rho .
+\end{align*}
+Summing over $\omega$ gives $\langle Y,\cD X\rangle_\rho=-\frac12\sum_\omega\gamma(\omega)\langle[S_\omega,Y],[S_\omega,X]\rangle_\rho$, a Hermitian form in $(X,Y)$; with $Y=X$ this is (b).
+
+(c) $[H,S_\omega^\dagger XS_\omega]=S_\omega^\dagger[H,X]S_\omega$ because $[H,S_\omega^\dagger]=\omega S_\omega^\dagger$ and $[H,S_\omega]=-\omega S_\omega$, and $S_\omega^\dagger S_\omega$ commutes with $H$; the rates are real, so $\cD(X)^\dagger=\cD(X^\dagger)$. Unitarity holds because $\rho$ commutes with $H$.
+
+(d) $F_{i,\alpha}=\sum_\omega F_{i,\alpha,\omega}$ has at most $N_\omega$ terms, so $\|[F_{i,\alpha},X]\|_\rho^2\le N_\omega\sum_\omega\|[F_{i,\alpha,\omega},X]\|_\rho^2$ by the Cauchy--Schwarz inequality; the rate floor and (b) conclude.
+\end{proof}
+
+\subsection{A cell forgets its interior at surface cost}
+\begin{lemma}[Cutting interactions]\label{lem:cut}
+Let $H=H'+H''$ with $[H',H'']=0$ and $\|H''\|\le W$, let $\rho=e^{-\beta H}/\tr e^{-\beta H}$ and $\rho'=e^{-\beta H'}/\tr e^{-\beta H'}$, and let $\tau$ be a state of full rank on a second tensor factor, or no factor at all. Put $\sigma=\rho\otimes\tau$ and $\sigma'=\rho'\otimes\tau$. Then $e^{-2\beta W}\sigma'\le\sigma\le e^{2\beta W}\sigma'$. Consequently, for every subspace $\mathcal Y$, every operator $X$ and every $U$,
+\[
+ \dist_\sigma(X,\mathcal Y)^2\le e^{2\beta W}\dist_{\sigma'}(X,\mathcal Y)^2,\qquad\cQ_{\sigma',U}(X)\le e^{2\beta W}\cQ_{\sigma,U}(X).
+\]
+\end{lemma}
+
+\begin{proof}
+The commuting operators $e^{-\beta H'}$ and $e^{-\beta H''}$ give $e^{-\beta W}e^{-\beta H'}\le e^{-\beta H}\le e^{\beta W}e^{-\beta H'}$, and taking traces gives the same bounds for the normalizations; so $e^{-2\beta W}\rho'\le\rho\le e^{2\beta W}\rho'$, and tensoring with the positive operator $\tau$ preserves these inequalities. Since $\|Y\|_\sigma^2=\tr(\sigma Y^\dagger Y)$ is monotone in $\sigma$, every weighted norm, every distance to a fixed subspace, and every commutator form changes by at most the factor $e^{2\beta W}$. At $\beta=0$ the factor is one.
+\end{proof}
+
+A box is a product of arcs, one along each axis; an arc may be the whole cycle. For a box $U$ and a state $\sigma=\sigma_U\otimes\tau$ of full rank, where $\sigma_U$ is the Gibbs state of the terms of $H$ contained in $U$ and $\tau$ is any state of full rank on $U^{\mathrm c}$, let $\kappa(U)$ be the least constant with $\dist_\sigma(X,\I_U\otimes\cB(U^{\mathrm c}))^2\le\kappa(U)\,\cQ_{\sigma,U}(X)$ for all $X$ and all such $\tau$. The exterior state is arbitrary, and need not be a Gibbs state, because inside the recursion below the exterior of a child carries the Gibbs states of the other children together with the exterior state of its parent.
+
+\begin{lemma}[Cell bound]\label{lem:cellq}
+For every box $U$ with at most $\ell$ positions along every axis, $\kappa(U)\le e^{C\ell^{d-1}}$. If $U$ is a cell of the partition of Definition~\ref{def:partition}, with $b$ at least the interaction diameter, or the whole torus, then $\dist_\rho(X,\I_U\otimes\cB(U^{\mathrm c}))^2\le e^{C_4\ell_U^{d-1}}\cQ_{\rho,U}(X)$, where $\ell_U=\ell$ for a cell and $\ell_U=L$ for the whole torus.
+\end{lemma}
+
+\begin{proof}
+\emph{One site.} For $U=\{i\}$ the Gibbs state $\sigma_i$ of the terms contained in $\{i\}$ has eigenvalues at least $e^{-2\beta J}/q$. For a product state, the weighted space of operators is the tensor product of the weighted spaces of the factors, the form $\cQ_{\sigma,i}$ is $\langle X,(\mathcal A_i\otimes I)X\rangle_\sigma$ with $\mathcal A_i=\sum_\alpha\mathrm{ad}_{F_\alpha}^*\mathrm{ad}_{F_\alpha}$ acting on the factor of site $i$, and the orthogonal projection onto $\I_i\otimes\cB(i^{\mathrm c})$ is $p_i\otimes I$, with $p_i$ the projection onto the multiples of the identity. The kernel of $\mathcal A_i$ is the commutant of the $F_\alpha$, the multiples of the identity, because the $F_\alpha$ span the Hermitian matrices. Its smallest positive eigenvalue depends continuously on $\sigma_i$, which ranges over a compact set of states, so $\mathcal A_i\ge c_{\rm site}(I-p_i)$ with $c_{\rm site}>0$ depending only on $q,\beta,J$ and the basis; thus $\kappa(\{i\})\le1/c_{\rm site}$, for every $\tau$.
+
+\emph{Splitting a box.} Bisect every side of $U$ of length $s\ge2$ into two arcs, of lengths $\lceil s/2\rceil$ and $\lfloor s/2\rfloor$; this splits $U$ into children $U_1,\dots,U_m$. Let $W(U)$ be the norm of the sum of the terms contained in $U$ that meet more than one child. Fix a state $\tau$ of full rank on $U^{\mathrm c}$, and let $\sigma=\sigma_U\otimes\tau$ and $\sigma'=\bigotimes_c\sigma_{U_c}\otimes\tau$. For each child, $\sigma'=\sigma_{U_c}\otimes\tau_c$ with $\tau_c=\bigotimes_{c'\neq c}\sigma_{U_{c'}}\otimes\tau$ a state of full rank on $U_c^{\mathrm c}$; so, with $P_c$ the $\sigma'$-orthogonal projection onto $\I_{U_c}\otimes\cB(U_c^{\mathrm c})$, the definition of $\kappa(U_c)$ gives $\|(I-P_c)X\|_{\sigma'}^2\le\kappa(U_c)\cQ_{\sigma',U_c}(X)$. The weighted space of $\sigma'$ is the tensor product of the weighted spaces of its factors, and $P_c$ is the partial expectation $X\mapsto\I_{U_c}\otimes\tr_{U_c}\bigl((\sigma_{U_c}\otimes I)X\bigr)$, which acts on the factor of $U_c$ alone. So the $P_c$ commute, their product is the projection onto $\I_U\otimes\cB(U^{\mathrm c})$, and $I-\prod_cP_c\le\sum_c(I-P_c)$. Hence, since $\cQ_{\sigma',U}=\sum_c\cQ_{\sigma',U_c}$,
+\[
+ \dist_{\sigma'}\bigl(X,\I_U\otimes\cB(U^{\mathrm c})\bigr)^2\le\sum_c\kappa(U_c)\,\cQ_{\sigma',U_c}(X)\le\max_c\kappa(U_c)\,\cQ_{\sigma',U}(X).
+\]
+The states $\sigma_U$ and $\bigotimes_c\sigma_{U_c}$ are the Gibbs states of two commuting Hamiltonians on $U$ that differ by the terms counted in $W(U)$. Lemma~\ref{lem:cut}, applied with the same exterior state $\tau$, which need not be a Gibbs state (so that $\beta=0$ is included), changes the distance and the form by at most $e^{2\beta W(U)}$ each, and gives $\kappa(U)\le e^{4\beta W(U)}\max_c\kappa(U_c)$.
+
+\emph{Recursion.} By induction, a box at depth $k$ of the bisection has all sides at most $\lceil\ell/2^k\rceil$, so after $K=\lceil\log_2\ell\rceil$ levels every box is a single site. Let $U$ have all sides at most $s$, and let a term counted in $W(U)$ meet the two halves of the arc of $U$ along a bisected axis $i$, at sites $u$ and $w$. The shortest arc of the cycle between their $i$-th coordinates has at most $b$ steps; it either crosses the internal cut, and then one of $u,w$ lies among the $b$ positions before the cut, or it passes from the last position of the arc of $U$ to its first, which is possible only when fewer than $b$ positions of the cycle lie outside the arc (for instance when the arc is the whole cycle), and then one of $u,w$ lies among the last $b$ positions of the arc. Hence the term contains a site in one of at most two slabs of $b$ slices per axis, at most $2dbs^{d-1}$ sites in all, each carrying terms of total norm at most $J$, and $W(U)\le2dbJs^{d-1}$. Unrolling the recursion from $U$ down to single sites,
+\[
+ \kappa(U)\ \le\ c_{\rm site}^{-1}\exp\Bigl(8d\beta bJ\sum_{k=0}^{K-1}\lceil\ell/2^k\rceil^{d-1}\Bigr).
+\]
+For $k<K$ we have $2^k<\ell$, so $\lceil\ell/2^k\rceil\le2\ell/2^k$, and with $p=d-1\ge1$
+\[
+ \sum_{k=0}^{K-1}\lceil\ell/2^k\rceil^{d-1}\ \le\ \frac{2^p\ell^p}{1-2^{-p}}\ \le\ 2^d\ell^{d-1};
+\]
+the sum is empty when $\ell=1$. Hence $\kappa(U)\le e^{C\ell^{d-1}}$ with $C=2^{d+3}d\beta bJ+\log^+(1/c_{\rm site})$, since~$\ell\ge1$.
+
+\emph{Cells and the torus.} The whole torus is a box with all sides $L$, $\sigma_V=\rho$, and there is no exterior, so the first claim with $\ell=L$ is the second. For a cell $U$, let $H_\partial$ be the sum of the terms that meet both $U$ and $U^{\mathrm c}$. Each of them contains a site of $U$ among the first or the last $b$ positions of the arc of $U$ along a cut axis, so $\|H_\partial\|\le2dbJ\ell^{d-1}$. Removing $H_\partial$ turns $\rho$ into $\sigma_U\otimes\tau$, with $\tau$ the Gibbs state of the terms contained in $U^{\mathrm c}$, and by Lemma~\ref{lem:cut} this changes the distance and the form by at most $e^{2\beta\|H_\partial\|}$ each; so the second claim holds for cells with $C_4=C+8d\beta bJ$, and for the torus with the same $C_4$.
+\end{proof}
+
+\subsection{Commuting projections over a buffer}
+Let $\ell\ge1$, and let $\Sk$ and the cells $U_1,U_2,\dots$ be those of Definition~\ref{def:partition} on $V$, with $b$ at least the interaction diameter; if $\ell\ge L$ there is one cell, $V$, and $\Sk=\emptyset$. No term of $H$ meets two cells. Group the terms: $W_\Sk=e^{-\beta H_\Sk}$ for the terms contained in $\Sk$, and $W_j=e^{-\beta H_j}$ for the terms that meet $U_j$, which are contained in $U_j\cup\Sk$. These operators commute and $e^{-\beta H}=W_\Sk\prod_jW_j$. Let $Z_j=\tr_{U_j}W_j$, a positive operator acting on $\Sk$, and
+\[
+ P_j(X)=\tr_{U_j}(XW_j)\,Z_j^{-1},
+\]
+first the partial trace over $U_j$ of $XW_j$, then multiplication on the right by $Z_j^{-1}$.
+
+\begin{lemma}[Quantum Markov factorization]\label{lem:projections}
+Each $P_j$ is the orthogonal projection, for $\langle\cdot,\cdot\rangle_\rho$, onto $\I_{U_j}\otimes\cB(U_j^{\mathrm c})$. The $P_j$ commute, and their product $P$ is the orthogonal projection onto $\I\otimes\cB(\Sk)$, the operators acting on $\Sk$ alone, a space of dimension $q^{2|\Sk|}$.
+\end{lemma}
+
+\begin{proof}
+$P_j(X)$ acts on $U_j^{\mathrm c}$. If $Y$ acts on $U_j^{\mathrm c}$, then
+\[
+ P_j(Y)=Y\tr_{U_j}(W_j)Z_j^{-1}=Y.
+\]
+Write $e^{-\beta H}=W_jR_j$ with $R_j$ acting on $U_j^{\mathrm c}$; then for $Y$ acting on $U_j^{\mathrm c}$
+\[
+ \tr(Y^\dagger XW_jR_j)=\tr_{U_j^{\mathrm c}}\bigl(Y^\dagger\tr_{U_j}(XW_j)R_j\bigr)=\tr_{U_j^{\mathrm c}}\bigl(Y^\dagger P_j(X)Z_jR_j\bigr)=\tr(Y^\dagger P_j(X)W_jR_j),
+\]
+so $X-P_j(X)$ is orthogonal to $\I_{U_j}\otimes\cB(U_j^{\mathrm c})$, and $P_j$ is the orthogonal projection. For $i\neq j$, $W_i$ commutes with $W_j$ and does not act on $U_j$, so tracing out $U_j$ shows that $Z_j$ commutes with $W_i$; tracing out both cells shows that $Z_i$ and $Z_j$ commute, and $Z_j$ does not act on $U_i$. Hence
+\[
+ P_iP_j(X)=\tr_{U_iU_j}(XW_jW_i)\,Z_j^{-1}Z_i^{-1}=P_jP_i(X).
+\]
+The product of commuting orthogonal projections projects onto the intersection of their ranges, the operators acting trivially on every cell. Since the cells and $\Sk$ partition $V$, these are the operators on $\Sk$.
+\end{proof}
+
+This is the Markov structure of Gibbs states of commuting Hamiltonians \cite[Theorem~3]{bp12}, written as commuting weighted projections; it applies also to operators that are off-diagonal between sectors of the buffer. The $P_j$ are orthogonal for the weighted product and need not commute with $X\mapsto X^\dagger$. For commuting orthogonal projections $I-P\le\sum_j(I-P_j)$, because $I-P_1P_2=(I-P_1)+P_1(I-P_2)$ and $P_1(I-P_2)\le I-P_2$.
+
+\begin{lemma}[Slow rates]\label{lem:slowrates}
+Let $g_\ell=\gamma_0e^{-C_4\ell^{d-1}}/(2N_\omega)$ if $\ell<L$ and $g_\ell=\gamma_0e^{-C_4L^{d-1}}/(2N_\omega)$ otherwise. Then $\langle X,-\cD X\rangle_\rho\ge g_\ell\|X\|_\rho^2$ whenever $PX=0$, and at most $q^{2|\Sk|}$ eigenvalues of the self-adjoint operator $-\cD$ lie below $g_\ell$.
+\end{lemma}
+
+\begin{proof}
+If $PX=0$, then by Lemmas~\ref{lem:projections}, \ref{lem:cellq} and~\ref{lem:davies}(d),
+\begin{align*}
+ \|X\|_\rho^2&=\langle X,(I-P)X\rangle_\rho\le\sum_j\|(I-P_j)X\|_\rho^2\le e^{C_4\ell_U^{d-1}}\sum_j\cQ_{\rho,U_j}(X)\\
+ &\le e^{C_4\ell_U^{d-1}}\cQ_{\rho,V}(X)\le g_\ell^{-1}\langle X,-\cD X\rangle_\rho ,
+\end{align*}
+because the cells are disjoint. The range of $P$ has dimension $q^{2|\Sk|}$, and the min--max principle gives the count.
+\end{proof}
+
+Unlike Lemma~\ref{lem:count}, this threshold carries no factor $1/n$, since the Davies generator acts on all sites at once.
+
+\subsection{Holevo information of states in a low-dimensional span}
+\begin{lemma}[Span bound]\label{lem:holevo}
+Let $(p_x,\tau_x)$ be a finite ensemble of states whose members lie in a real linear span of dimension $m$. Then its Holevo information $\chi=\sum_xp_xD(\tau_x\Vert\bar\tau)$, with $\bar\tau=\sum_xp_x\tau_x$, is at most $\log m$.
+\end{lemma}
+
+\begin{proof}
+Drop the members with $p_x=0$ and restrict to the support of $\bar\tau$, which contains the support of every $\tau_x$. Let $u_x=\sqrt{p_x}\,\bar\tau^{-1/4}\tau_x\bar\tau^{-1/4}$, positive operators in a span of dimension at most $m$, and let $G_{xy}=\tr(u_xu_y)$. The matrix $G$ is positive semidefinite, has rank at most $m$ and nonnegative entries, and $Gv=v$ for the positive vector $v=(\sqrt{p_x})_x$: indeed $\sum_y\sqrt{p_y}\,u_y=\bar\tau^{-1/4}\bar\tau\,\bar\tau^{-1/4}=\bar\tau^{1/2}$, so $\sum_yG_{xy}\sqrt{p_y}=\tr(u_x\bar\tau^{1/2})=\sqrt{p_x}\tr(\tau_x)=\sqrt{p_x}$. By the Perron--Frobenius theorem its eigenvalues lie in $[0,1]$, so $\tr G\le m$. The relative entropy is at most the sandwiched R\'enyi divergence of order two, $D(\tau\Vert\sigma)\le\log\tr[(\sigma^{-1/4}\tau\sigma^{-1/4})^2]$, by monotonicity of the sandwiched divergences in their order \cite[Theorem~7]{mdsft13} and their limit at order one \cite[Theorem~5]{mdsft13}. By concavity of the logarithm,
+\[
+ \chi\le\sum_xp_x\log\tr\bigl[(\bar\tau^{-1/4}\tau_x\bar\tau^{-1/4})^2\bigr]\le\log\sum_x\tr(u_x^2)=\log\tr G\le\log m.\qedhere
+\]
+\end{proof}
+
+For commuting states this is Lemma~\ref{lem:rank}.
+
+\subsection{Proof of Theorem~\ref*{thm:C}}
+In this proof write $\mathcal T=\log(T+2)$, since $\cL$ denotes the generator. Let
+\[
+ C_5=\max\bigl\{1,\ C_4+\max\{0,\log(2N_\omega/\gamma_0)\}\bigr\},
+\]
+so that $g_\ell\ge e^{-C_5\ell_U^{d-1}}$ for $\ell\ge1$ (Lemma~\ref{lem:slowrates}, with $\ell_U\ge1$). Put $\ell=\lfloor(\mathcal T/(4C_5))^{1/(d-1)}\rfloor$ and $\eta_n=10^{-4}/(n\log q+1)$, and assume $\mathcal T\ge A_0'\log(n+2)$ with
+\[
+ A_0'=\max\biggl\{\frac{4C_5}{\log3},\ 2+\frac{2\log^+C_6}{\log3}\biggr\},\qquad C_6=3\bigl(\beta J+3\log q+\log(3\cdot10^4)\bigr).
+\]
+Since $\log(n+2)\ge\log3$, this gives $\mathcal T\ge4C_5\ge4$, so $\ell\ge1$ and $T\ge1$, hence $T\ge(T+2)/3$; and $e^{\mathcal T/2}\ge(n+2)\,3^{A_0'/2-1}\ge C_6(n+2)\ge3\bigl(\beta nJ+2n\log q+\log(3/\eta_n)\bigr)$, because
+\[
+ \log(3/\eta_n)=\log(3\cdot10^4)+\log(n\log q+1)\le\log(3\cdot10^4)+n\log q.
+\]
+In both cases $\ell<L$ and $\ell\ge L$ we have $C_5\ell_U^{d-1}\le C_5\ell^{d-1}\le\mathcal T/4$, so $g_\ell\ge e^{-\mathcal T/4}$, and therefore
+\[
+ Tg_\ell\ \ge\ e^{3\mathcal T/4}/3\ \ge\ e^{\mathcal T/2}/3\ \ge\ \beta nJ+2n\log q+\log(3/\eta_n).
+\]
+
+The Heisenberg time evolution is $\Phi_T=e^{T\cL}=e^{iT\,\mathrm{ad}_H}e^{T\cD}$, with commuting factors and the first one unitary (Lemma~\ref{lem:davies}(c)). Let $\Pi$ be the spectral projection of $-\cD$ onto its eigenvalues below $g_\ell$, of rank at most $q^{2|\Sk|}$ by Lemma~\ref{lem:slowrates}, and $\widetilde\Phi_T=\Phi_T\Pi$. Then $\|\Phi_T-\widetilde\Phi_T\|\le e^{-Tg_\ell}$ in the operator norm of $\langle\cdot,\cdot\rangle_\rho$. The projection $\Pi$ is a polynomial with real coefficients in the self-adjoint $\cD$, so it commutes with $X\mapsto X^\dagger$ (Lemma~\ref{lem:davies}(c)), and $\Pi\I=\I$; the unitary factor also commutes with $X\mapsto X^\dagger$. Hence the dual map $\widetilde\Phi_{T*}$ preserves Hermiticity and trace. Its range $\mathcal V$ has complex dimension at most $q^{2|\Sk|}$ and is closed under $X\mapsto X^\dagger$, so every $Y\in\mathcal V$ is $Y_1+iY_2$ with Hermitian $Y_1,Y_2\in\mathcal V$, and the Hermitian elements of $\mathcal V$ form a real space of dimension at most $q^{2|\Sk|}$. For every state $\sigma$, testing against operators $X$ with $\|X\|_\infty\le1$ and using $\|Y\|_\infty\le\rho_{\min}^{-1/2}\|Y\|_\rho$ and $\|X\|_\rho\le\|X\|_\infty$,
+\[
+ \|\Phi_{T*}(\sigma)-\widetilde\Phi_{T*}(\sigma)\|_1\le\eps:=\rho_{\min}^{-1/2}e^{-Tg_\ell},\qquad\rho_{\min}\ge e^{-2\beta nJ}q^{-n}.
+\]
+The operator $\widetilde\Phi_{T*}(\sigma)$ is Hermitian with all eigenvalues at least $-\eps$, so
+\[
+ \hat\sigma=(\widetilde\Phi_{T*}(\sigma)+\eps\I)/(1+q^n\eps)
+\]
+is a state, in the real span of the Hermitian elements of $\mathcal V$ and $\I$, of dimension at most $q^{2|\Sk|}+1$, and $\|\hat\sigma-\Phi_{T*}(\sigma)\|_1\le3q^n\eps\le3e^{\beta nJ}q^{3n/2}e^{-Tg_\ell}\le\eta_n$.
+
+Send a uniform word $m\in\{0,1\}^k$ as $\mathcal E(|m\rangle\langle m|)$, recover with $\mathcal R$, and measure in the computational basis. The projector $\sum_m|mm\rangle\langle mm|$ dominates the maximally entangled state, so the probability of recovering the whole word is at least the entanglement fidelity, $2/3$, and every bit is recovered with error at most $1/3$. By Lemma~\ref{lem:fano} and the Holevo bound \cite{holevo73}, \cite[Corollary~12.6.5]{wilde}, $c_*k\le(\log2-h(1/3))k\le\chi$, the Holevo information of the uniform ensemble of the states $\Phi_{T*}\mathcal E(|m\rangle\langle m|)$. Replacing these states by their repaired truncations changes each von Neumann entropy in $\chi$, including that of the average state, by at most $\eta_nn\log q+h(\eta_n)$ \cite[Theorem~1]{audenaert07} (stated there with the trace distance, half the trace norm; its bound increases on $[0,1/2]$), and $\chi$ by at most twice that, which is less than $c_*/2$. If $\Sk\neq\emptyset$, Lemma~\ref{lem:holevo} gives
+\[
+ c_*k\le\log\bigl(q^{2|\Sk|}+1\bigr)+c_*/2\le3|\Sk|\log q+c_*/2 ,
+\]
+so $k\le6|\Sk|\log q/c_*$ for the integer $k\ge1$, and Lemma~\ref{lem:partition} with $\ell\ge\frac12(\mathcal T/(4C_5))^{1/(d-1)}$ gives $k\le C_1'n\mathcal T^{-1/(d-1)}$. If $\Sk=\emptyset$, the map $\widetilde\Phi_{T*}$ has rank one and preserves the trace, so it sends every state to one fixed operator, all repaired states coincide, and $c_*k\le c_*/2$, that is, $k=0$. The second case occurs when $\ell\ge L$, in particular once $\mathcal T\ge4C_5L^{d-1}$. This proves Theorem~\ref{thm:C} with $C_3'=\max\{4C_5,A_0'\}$. \qed
+
+\begin{remark}[Scope of the quantum statement]\label{rem:qscope}
+Theorem~\ref{thm:C} is proved for the Davies generator \eqref{eq:davies}, whose coherent part $i[H,\cdot]$ commutes with the dissipator. Three extensions would need proofs that we do not give: a Hamiltonian correction that commutes with $H$ but not with $\cD$, for which Lemma~\ref{lem:powers} could be used only after a count of the slow singular values of the corrected evolution over one time step; rates that are correlated between coupling operators, which would need a matrix floor in place of $\gamma_0$; and boxes or sparse layouts, which would need the random translation of Section~\ref{sec:proofA}. The bound concerns arbitrary encodings and recoveries, so information spread over the whole volume is included. It is consistent with the known thermal memories: the four-dimensional toric code encodes a bounded number of qubits, and its long-lived readout observables relax on a time scale with $\log T$ of order $L$ \cite{ah310}, far below the bound; the three-dimensional passive memory of Balasubramanian, Davydova and Lin encodes one qubit \cite{bdl26}. For stabilizer Hamiltonians in $D\ge3$ dimensions coupled to a Pauli bath, under the rate and initialization hypotheses of \cite[Theorem~73]{yuan26}, Yuan bounds the memory time by $\log T_{\rm mem}=O(\beta L^{D-2})$. On that scope this exponent is smaller than the endpoint exponent $L^{d-1}$ of Theorem~\ref{thm:C}; outside it, and for arbitrary encodings, the sharp endpoint is open.
+\end{remark}

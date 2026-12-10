@@ -1,0 +1,165 @@
+\section{Setting and results}\label{sec:statements}
+Logarithms are natural, $h(u)=-u\log u-(1-u)\log(1-u)$ is the binary entropy in nats, and
+\begin{equation}\label{eq:cstar}
+ c_*=\log2-h(3/8)>0 .
+\end{equation}
+
+\subsection{Dynamics with a local stationary law}
+\begin{definition}[Tori, frames and PCAs]\label{def:pca}
+A $d$-dimensional torus is $V=\prod_{i=1}^d\Z/L_i\Z$, with $n=|V|$ sites and longest side $L=\max_iL_i$; distances are periodic $\ell^\infty$ distances and $\diam A$ is the largest distance between two sites of $A\subseteq V$. A frame is an element $x\in\Sigma^V$ of the alphabet $\Sigma=\{0,\dots,q-1\}$, $q\ge2$, and $x_A$ is its restriction to $A$. A \emph{synchronous probabilistic cellular automaton} (PCA) with floor $\theta>0$ is a transition matrix
+\[
+ K(x,y)=\prod_{i\in V}k_i(y_i\mid x),\qquad k_i(a\mid x)\ge\theta\quad\text{for all }i\in V,\ a\in\Sigma,\ x\in\Sigma^V,
+\]
+where each $k_i(\cdot\mid x)$ is a probability vector on $\Sigma$: given the previous frame, the sites are written independently. The rows may differ from site to site and may depend on the whole previous frame. Since $K(x,y)\ge\theta^n>0$, $K$ has a unique stationary law $\pi$, and $\pi(y)=\sum_x\pi(x)K(x,y)\ge\theta^n$ for every frame $y$.
+\end{definition}
+
+\begin{definition}[The Gibbs class]\label{def:gibbs}
+A law $\pi$ on $\Sigma^V$ is \emph{$(b,J)$-Gibbs}, for an integer $b\ge1$ and $J\ge0$, if
+\[
+ \pi(x)=Z^{-1}\exp\Bigl(-\sum_{A\subseteq V}\Phi_A(x_A)\Bigr),\qquad \Phi_A=0\text{ unless }\diam A\le b,\qquad \max_{i\in V}\sum_{A\ni i}\osc\Phi_A\le J,
+\]
+where $\osc\Phi_A=\max\Phi_A-\min\Phi_A$. We write $\mathcal K(d,q,\theta,b,J)$ for the class of PCAs with floor $\theta$ on $d$-dimensional tori with alphabet size $q$ whose stationary law is $(b,J)$-Gibbs.
+\end{definition}
+
+Locality enters only through the stationary law: the rows $k_i$ may read the whole frame. The class contains reversible PCAs, such as the synchronous heat bath of an Ising model that updates every spin from its neighbours \cite{cnp01}, and irreversible ones. For example, on a two-dimensional torus with spins $x_i=\pm1$, the soft north-east-centre voter
+\[
+ k_i(a\mid x)\propto\exp[Ja(x_i+x_{i+e_1}+x_{i+e_2})]
+\]
+is in general not reversible (for instance on the ${2\times3}$ torus with $J\neq0$), and its stationary law is $\pi(x)\propto\prod_i\cosh[J(x_i+x_{i+e_1}+x_{i+e_2})]$: summing $\pi(x)K(x,y)$ over $x$ gives the same product with the two offsets reversed, and ${\log\cosh[J(a+b+c)]}$ is a constant plus a multiple of $ab+bc+ca$ for three signs, so the reversed product equals the original one. This weak-balance mechanism is that of the irreversible Ising PCAs of \cite{ls13}; the program of Appendix~\ref{app:programs} checks the stationary law, and that it is not reversible, exactly on the ${2\times3}$ torus.
+
+\begin{definition}[Heat-bath dynamics]\label{def:heatbath}
+For a law $\pi$ on $\Sigma^V$ of full support let $G_i$ resample site $i$ from $\pi(\cdot\mid x_{V\setminus i})$. The heat-bath dynamics of $\pi$ is the continuous-time Markov semigroup $e^{-t\cD}$ with $\cD=\sum_{i\in V}(I-G_i)$: every site is resampled at the times of its own rate-one Poisson clock. The random-scan chain $G=n^{-1}\sum_iG_i$ resamples one uniformly chosen site per step. The same definitions apply on a finite set of spins placed on $\Z^d$ with at most $g$ spins at each lattice site, distances being lattice distances.
+\end{definition}
+
+For a $(b,J)$-Gibbs law every one-site conditional probability is at least
+\begin{equation}\label{eq:delta}
+ \delta=e^{-J}/q ,
+\end{equation}
+because two values at one site differ in energy by at most $J$. With $q=2$, $b=1$ and $\Phi_{\{i,j\}}(x)=-\beta x_ix_j$ for neighbours $i,j$, the heat-bath dynamics is the stochastic Ising model at inverse temperature $\beta$, with $J=2d\cdot 2\beta$ on $\Z^d$.
+
+\subsection{Memories}
+\begin{definition}[Memories]\label{def:memory}
+Let $k\ge1$ and let $M$ be uniform on $\{0,1\}^k$. An \emph{encoder} is a family $(\nu_m)_{m\in\{0,1\}^k}$ of laws of the initial frame, arbitrary and correlated in any way; given $M=m$ the dynamics starts from $X_0\sim\nu_m$. A \emph{reader} is a randomized function of the frame $X_T$ at the reading time $T$, with values in $\{0,1\}^k$; it may be chosen knowing the dynamics, the encoder and $T$, but it sees neither $M$ nor $X_0$. The encoder and the reader \emph{keep $k$ bits to time $T$} if every bit is recovered with error at most $1/3$ on average over the message:
+\[
+ \P\bigl(\widehat M_j\ne M_j\bigr)\le1/3\qquad(j=1,\dots,k),\qquad \widehat M=\text{reader}(X_T).
+\]
+They keep $k$ bits \emph{jointly} if $\P(\widehat M\ne m\mid M=m)\le1/3$ for every message $m$; joint recovery implies recovery of every bit.
+\end{definition}
+
+\subsection{The separator bound}
+Fix $d\ge2$, $q\ge2$, $\theta\in(0,1/q]$, an integer $b\ge1$ and $J\ge0$, and put
+\begin{equation}\label{eq:constants}
+\begin{gathered}
+ a=12bJ,\qquad B=1+a+d,\qquad C_0=4\theta^{-2}\bigl(\log(1/\theta)+\log36\bigr),\\
+ A_0=4+\frac{4B+2\log(2C_0)}{\log3},\qquad C_1=\frac{8db\,(4B)^{1/(d-1)}\log q}{c_*},\\
+ C_2=\max\biggl\{C_1,\ \frac{A_0^{1/(d-1)}\log q}{c_*}\biggr\},\qquad C_3=\log\frac{3(\log(1/\theta)+2\log3)}{\theta^2}.
+\end{gathered}
+\end{equation}
+
+\begin{mainthm}[The separator bound]\label{thm:A}
+Let $K\in\mathcal K(d,q,\theta,b,J)$ act on a torus with $n$ sites and longest side $L$, and let $X_0,X_1,\dots$ be its frames. In \textup{(i)--(iii)}, an encoder and a reader keep $k$ bits to time $T$.
+\begin{enumerate}[label=\textup{(\roman*)},thm]
+\item If $\log(T+2)\ge A_0\log(n+2)$, then $k\le C_1\,n\,(\log(T+2))^{-1/(d-1)}$.
+\item For every $T\ge0$, $k\,(\log(T+2))^{1/(d-1)}\le C_2\,n\,(\log(n+2))^{1/(d-1)}$.
+\item If $k\ge1$, then $\log(T+2)\le 12bJ\,n/L+3\log(n+2)+C_3$. On a cube of side $L$ no bit is kept once $\log(T+2)>12bJL^{d-1}+3d\log(L+2)+C_3$.
+\item For every law of $X_0$, if $\log(T+2)\ge A_0\log(n+2)$, then, with $x=n\,(T+2)^{1/4}$,
+\[
+ I(X_0;X_T)\ \le\ c_*C_1\,n\,(\log(T+2))^{-1/(d-1)}+3\,(1+x\log(36q))\,36^{-x}.
+\]
+In particular the information capacity $\max I(X_0;X_T)$, over all laws of $X_0$, obeys the same bound.
+\item Statements \textup{(i)--(iv)} hold for the heat-bath dynamics of every $(b,J)$-Gibbs law on a $d$\nobreakdash-dimensional torus, run for a continuous time $T$, with the same error term in \textup{(iv)} and other constants depending only on $(d,q,b,J)$; statements \textup{(i)}, \textup{(ii)} and \textup{(iv)} hold also for $n$ spins at density at most $g$ on a finite subset of $\Z^d$, with constants depending also on $g$.
+\end{enumerate}
+\end{mainthm}
+
+At the time where (iii) still allows a bit on a cube, $\log T$ is of order $L^{d-1}$, and (i) allows at most of order $n/L=L^{d-1}$ bits: at most boundary-many. On a torus with $n/L$ small compared with $\log n$ the term $3\log(n+2)$ in (iii) dominates. The threshold $\log(T+2)\ge A_0\log(n+2)$ in (i) and (iv) comes mainly from two factors: the $1/n$ in the comparison of Lemma~\ref{lem:comparison} and the $\theta^{-n}$ in the passage from $L^2(\pi)$ to the rows of a channel (Lemma~\ref{lem:channel}). Part~(iv) bounds the mutual information itself, for every input law, not only the number of recoverable bits; its error term is exponentially small in $x=n(T+2)^{1/4}$, and $x\ge3n$ in the stated regime. Part~(v) covers the stochastic Ising model of \cite{gbp21} at every positive temperature, on a square grid with free boundary; for the random-scan chain of Definition~\ref{def:heatbath}, run for $t$ steps, the same conclusions hold with $T=t/n$ (Remark~\ref{rem:randomscan}). In particular, at every inverse temperature $\beta$ the information capacity $\max I(X_0;X_t)$ of the two-dimensional stochastic Ising model studied in \cite{gbp21}, the maximum over arbitrary input laws, is at most $C_\beta\,n/\log(t/n+2)$, plus the error term of (iv) with $T=t/n$, once $\log(t/n+2)\ge A_\beta\log(n+2)$. This is an upper bound: we do not show that the homogeneous model attains this order. Within the class, Theorem~\ref{thm:B} and Corollary~\ref{cor:tiling} attain it up to logarithmic factors.
+
+\begin{corollary}[Distinguishable long-lived states]\label{cor:states}
+Under the hypotheses of Theorem~\ref{thm:A}, let $\nu_1,\dots,\nu_{M_T}$ be laws of the initial frame and let one reader of $X_T$, with values in $\{1,\dots,M_T\}$, identify the index with probability at least $2/3$ on average over a uniformly chosen index. If $\log(T+2)\ge A_0\log(n+2)$, then
+\[
+ \log M_T\ \le\ \tfrac{12}{5}c_*C_1\,n\,(\log(T+2))^{-1/(d-1)}.
+\]
+\end{corollary}
+
+For $M_T\ge2$, rearranging Corollary~\ref{cor:states} in terms of the configurational entropy per site of the distinguishable states, $s_c=(\log M_T)/n>0$, gives
+\[
+ \log(T+2)\ \le\ \max\bigl\{(\tfrac{12}{5}c_*C_1/s_c)^{d-1},\ A_0\log(n+2)\bigr\}.
+\]
+For $M_T=1$ the corollary holds trivially. It is a one-sided, operational statement at fixed parameters: $M_T$ counts initial laws that one reader tells apart at time $T$ with success probability $2/3$, and the constant depends on the temperature in a way that we do not control sharply. The same argument, applied to the channel constructed in the proof of Theorem~\ref{thm:A}(v), gives the corresponding bound for the heat-bath dynamics and, with $T=t/n$, for the random-scan chain, with constants depending on $(d,q,b,J)$.
+
+\subsection{Tightness}
+\begin{mainthm}[Tightness up to polylogarithms]\label{thm:B}
+For every $d\ge2$ there are $q_d\ge2$, $\theta_d>0$, $J_d$, $c_d>0$, $C_d$ and $N_d$ with the following property. For every $N\ge N_d$ with $N=h^{d-1}$ for an even integer $h$ (for $d=2$, every even $N$) there is a PCA $K_N$ on a cubic $d$-dimensional torus with $n_N\le C_dN^{d/(d-1)}\log^d(N+2)$ sites such that
+\begin{enumerate}[label=\textup{(\roman*)},thm]
+\item $K_N$ has alphabet size $q_d$ and floor $\theta_d$, every row $k_i(\cdot\mid x)$ depends only on $x$ within distance one of $i$, and the rows depend on the site;
+\item $K_N$ is reversible, and its stationary law is $(2,J_d)$-Gibbs, so $K_N\in\mathcal K(d,q_d,\theta_d,2,J_d)$ for every $N$;
+\item an encoder and a reader keep $k_N\ge N/2$ bits jointly to every time $t\le T_N=\lfloor e^{c_dN}\rfloor$.
+\end{enumerate}
+Consequently $k_N\,(\log(T_N+2))^{1/(d-1)}\ge c_d'\,n_N/\log^d(n_N+2)$ for a constant $c'_d>0$.
+\end{mainthm}
+
+Theorem~\ref{thm:A} allows at most $C n_N(\log T_N)^{-1/(d-1)}=O(N\log^dN)$ bits at the lifetime $T_N$, and $K_N$ keeps $N/2$. The tables of $K_N$ depend on the site, since they hard-wire an expander graph. In particular, the per-bit guess $k(\log T)^{d/(d-1)}\le Cn$ of Section~\ref{sec:intro} fails in the Gibbs class: here $k(\log T)^{d/(d-1)}/n$ grows like $N/\log^dN$. Theorem~\ref{thm:B} matches Theorem~\ref{thm:A} at one lifetime for each size, with $\log T_N$ of order $L^{d-1}/\log^{d-1}L$ on a cube of side $L$. Disjoint copies of $K_N$ extend the match to shorter lifetimes, with a smaller loss.
+
+\begin{corollary}[Tightness across lifetimes]\label{cor:tiling}
+For every $d\ge2$ there are $c,C>0$ with the following property, with $q_d,\theta_d,J_d$ as in Theorem~\ref{thm:B}. Let $V$ be a cubic $d$-dimensional torus of side $L$, with $n=L^d$ sites, and let $T$ satisfy
+\[
+ C\log(n+2)\ \le\ \log(T+2)\ \le\ c\,L^{d-1}/\log^{d-1}(L+2).
+\]
+Then there is a reversible PCA in $\mathcal K(d,q_d,\theta_d,2,J_d)$ on $V$, whose rows depend only on the previous frame within distance one, and an encoder and a reader that keep
+\[
+ k\ \ge\ c\,n\,(\log(T+2))^{-1/(d-1)}\,(\log\log(T+2))^{-d}
+\]
+bits jointly to every time $t\le T$.
+\end{corollary}
+
+In the same range Theorem~\ref{thm:A}(i) gives $k\le C_1n(\log(T+2))^{-1/(d-1)}$ for every member of $\mathcal K(d,q_d,\theta_d,2,J_d)$ once $\log(T+2)\ge A_0\log(n+2)$, so the two bounds differ by a factor of order $(\log\log T)^d$, which is at most of order $\log^dn$ near the upper end of the range. Between $\log T\approx L^{d-1}/\log^{d-1}L$ and the surface time $\log T\approx L^{d-1}$ of Theorem~\ref{thm:A}(iii) the corollary says nothing.
+
+\subsection{Passive quantum memories}
+Let $V=(\Z/L\Z)^d$, $d\ge2$, $n=L^d$, and let every site carry $\C^q$. Let $H=\sum_Ah_A$ with Hermitian $h_A$ supported on $A$, $\diam A\le b$, $[h_A,h_{A'}]=0$ for all $A,A'$, and $\sum_{A\ni i}\|h_A\|\le J$ for every site $i$. Fix $\beta\in[0,\infty)$ and a basis $F_1,\dots,F_{q^2}$ of the Hermitian operators on $\C^q$ with $\|F_\alpha\|\le1$, and let $F_{i,\alpha}$ be $F_\alpha$ acting at site $i$. Write $F_{i,\alpha}=\sum_\omega F_{i,\alpha,\omega}$ for its decomposition into Bohr components, $e^{itH}F_{i,\alpha,\omega}e^{-itH}=e^{-i\omega t}F_{i,\alpha,\omega}$. The Davies generator in the Heisenberg picture is $\cL(X)=i[H,X]+\cD(X)$ with
+\begin{equation}\label{eq:davies}
+ \cD(X)=\sum_{i,\alpha,\omega}\gamma_{i,\alpha}(\omega)\Bigl(F_{i,\alpha,\omega}^\dagger XF_{i,\alpha,\omega}-\tfrac12\{F_{i,\alpha,\omega}^\dagger F_{i,\alpha,\omega},X\}\Bigr),
+\end{equation}
+with rates satisfying $\gamma_{i,\alpha}(-\omega)=e^{-\beta\omega}\gamma_{i,\alpha}(\omega)$ and the floor $\gamma_{i,\alpha}(\omega)\ge\gamma_0>0$ at every Bohr frequency that occurs. This is the Davies generator \cite{davies74} in the local form of \cite[Lemma~11]{kb16}; the rate floor and the completeness of the couplings are assumptions of this paper. A memory of $k$ qubits at time $T$ is an encoding channel $\mathcal E$ from $k$ qubits into the lattice and a recovery channel $\mathcal R$ back, with entanglement fidelity at least $2/3$ for $\mathcal R\circ e^{T\cL_*}\circ\mathcal E$, where $\cL_*$ is the generator in the Schr\"odinger picture.
+
+\begin{mainthm}[Passive quantum memories]\label{thm:C}
+There are constants $A_0',C_1',C_3'$ depending only on $d,q,b,J,\beta,\gamma_0$ and the basis $(F_\alpha)$ such that every memory of $k$ qubits at time $T$ satisfies
+\[
+\begin{aligned}
+ k&\le C_1'\,n\,(\log(T+2))^{-1/(d-1)}&&\text{if }\log(T+2)\ge A_0'\log(n+2),\\
+ k&=0&&\text{if }\log(T+2)\ge C_3'(L^{d-1}+\log(n+2)).
+\end{aligned}
+\]
+\end{mainthm}
+
+The time threshold and the fidelity $2/3$ are part of the statement: the first bound holds in the long-time regime, and $k=0$ means that no qubit is kept with that fidelity. Completeness of the one-site couplings and the rate floor play the role of the PCA floor: with $H=0$, a bath that leaves one site uncoupled preserves the state of that site exactly, so no bound of this kind holds over all baths.
+
+\subsection{Local codes}
+\begin{definition}[Local codes and energy barriers]\label{def:code}
+Let $V$ be a $D$-dimensional torus with $n$ sites, $D\ge2$. A \emph{local code} is given by a finite list of checks, each a predicate on $\{0,1\}^{A}$ for a support $A\subseteq V$ with $\diam A\le r$; a check may appear in the list more than once. The code $\mathcal C\subseteq\{0,1\}^V$ is the set of words that pass every check, $k=\log_2|\mathcal C|$, and $F(x)$ is the number of listed checks that $x$ fails. A path is a sequence of words in which consecutive words differ in one bit; for words $x,y$ let $e(x,y)$ be the least, over paths from $x$ to $y$, of the largest value of $F$ along the path. The \emph{energy barrier} is $E=\min\{e(x,y):x\ne y\in\mathcal C\}$, and $\Delta\ge1$ is a bound on the number of listed checks whose support contains a given site.
+\end{definition}
+
+For a linear code given by a parity-check matrix, $F(x)$ is the weight of the syndrome and $e(x,y)=e(0,x+y)$, so $E$ is the least barrier from the zero word to a nonzero codeword, the definition of Lin, Wills and Hsieh \cite[Section~2.2, Eq.~(3)]{lwh}.
+
+\begin{mainthm}[Dimension against energy barrier]\label{thm:D}
+For every local code with $|\mathcal C|\ge2$, with $b=\max\{1,\lceil r\rceil\}$,
+\[
+ k\,(E/\Delta)^{1/(D-1)}\ \le\ 4Db\,(12b)^{1/(D-1)}\,n .
+\]
+\end{mainthm}
+
+\subsection{Beyond the Gibbs class}
+Memories whose stationary law is not known to be a local Gibbs law, such as Toom's north-east-centre rule \cite{gacs23}, are not covered by Theorem~\ref{thm:A}. For translation-invariant rules we show that beating Theorem~\ref{thm:A} robustly has a price. Let $R\ge0$ be an integer, let $\mathcal N=[-R,R]^d\cap\Z^d$ and let $K(x,y)=\prod_ik(y_i\mid x_{i+\mathcal N})$ be a translation-invariant PCA of range $R$ and floor $\theta$ on a $d$-dimensional torus whose periods are all at least $4R+1$. For $r>0$ let $\cB_r(K)$ be the set of PCAs $K'$ with positive rows $k'_i(\cdot\mid x)$, which may depend on $i$ and on the whole frame, such that the total-variation distance between the single-site conditional laws $k_i'(\cdot\mid x)$ and $k(\cdot\mid x_{i+\mathcal N})$ is at most $r$ for all $i$ and $x$. A memory is \emph{robust} for $(K,r)$ if one encoder and one reader keep $k$ bits to time $T$ under every $K'\in\cB_r(K)$. For an initial law $\mu_0$ let $\mathsf P_{\mu_0,T}$ be the law of the path $(X_0,\dots,X_T)$ under $K$, let $\Prev_{\mu_0,T}$ be the law of the time-reversed path $(X_T,\dots,X_0)$, and define the path charges
+\begin{equation}\label{eq:charges}
+ S_T=D\bigl(\mathsf P_{\mu_0,T}\,\big\Vert\,\Prev_{\mu_T,T}\bigr),\qquad L_T=D\bigl(\mathsf P_{\mu_0,T}\,\big\Vert\,\Prev_{\mu_0,T}\bigr),\qquad\mu_T=\mu_0K^T,
+\end{equation}
+the relative entropies of the forward path against the reversed path started from the final or from the initial law.
+
+\begin{proposition}[A robust memory beating the bound pays extensive rent]\label{prop:rent}
+Fix $d\ge2$, $q$, $R$, $\theta$ and $r>0$. There are constants $A,C,c>0$ depending only on these such that the following holds. Let $K$ be as above, on a torus with $n$ sites, and let a memory robust for $(K,r)$ keep $k$ bits to time $T\ge2$ with $\log(T+2)\ge A\log(n+2)$. Then $k\le Cn(\log(T+2))^{-1/(d-1)}$, or, for every initial law $\mu_0$, the one-step charges $s_t$ of Lemma~\ref{lem:pathid} satisfy $s_t\ge cn$ for every $t\ge1$, and $L_T\ge S_T\ge c\,(T-1)\,n$.
+\end{proposition}
+
+In the second alternative the one-step charge $s_t$ of Lemma~\ref{lem:pathid}, whose sum over $t<T$ is $S_T$, is at least $cn$ for every $t\ge1$: a rent of order one per site and per step after the initial one. Summing gives $S_T\ge c(T-1)n$, and $L_T\ge S_T$ for the other cumulative path charge. It applies to the memory's own initial laws, also conditionally on each message.
+
+\begin{remark}[Translation invariance at intermediate lifetimes: a conditional example]\label{rem:planes}
+Theorem~\ref{thm:B} uses site-dependent tables. One translation-invariant table should still keep a growing number of bits at lifetimes below the surface scale, by a standard mechanism; we separate what we prove from what we assume. On the three-dimensional torus of even side $L$, let every spin be redrawn from the Ising heat bath of its four neighbours $x_{i\pm e_1},x_{i\pm e_2}$ at a fixed inverse temperature $\beta$. Each plane parallel to $e_1,e_2$ then runs the synchronous Ising heat bath of \cite{cnp01}, the planes are independent, and in each plane the dynamics is the two-colour dynamics of Lemma~\ref{lem:twocolour} for the Ising law $\mu$ of the plane, the colours being the two checkerboard colours; so the stationary law is a product over planes and colours of $(2,J)$-Gibbs laws. Let $M_A$ be the sum of the spins of one colour $A$ in a plane, an even number.
+\emph{Suppose} that, at this $\beta$, $\mu(M_A=0)\le e^{-c_0L}$ for all even $L$, with $c_0>0$. Then the argument of Theorem~\ref{thm:B}(iii) applies: load in each plane the two colour marginals of $\mu(\cdot\mid M_A>0)$ or of $\mu(\cdot\mid M_A<0)$, and read the sign of $M_A$. By Lemma~\ref{lem:ancestral}, at each time $t$ the colour-$A$ word has the law of the colour-$A$ word after at most $L^2t$ single-site heat baths of $\mu$, each of which changes $M_A$ by $0$ or $\pm2$, so an error requires a visit to $\{M_A=0\}$. Since $\mu(M_A>0)\ge1/4$ for large $L$, a plane errs with probability at most $4(L^2t+1)e^{-c_0L}$, and a union bound over the $L$ planes gives $L$ bits jointly to every time $t\le e^{c_0L/2}$, for large $L$; in dimension $d$ the same table keeps $L^{d-2}$ bits. We do not prove the estimate on $\mu(M_A=0)$, so the lifetime statement is heuristic; the Monte Carlo study \cite{db12} supports the low-temperature lifetime of the planar Ising memory. The lifetime logarithm would be of order $L$, below the surface scale $L^{d-1}$ of Theorem~\ref{thm:A}(iii); whether one translation-invariant table can keep more than a bounded number of bits at $\log T\ge cL^{d-1}$ is~open.
+\end{remark}

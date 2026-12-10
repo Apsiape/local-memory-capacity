@@ -1,0 +1,36 @@
+\section{Local codes: proof of Theorem~\ref*{thm:D}}\label{sec:codes}
+The static counterpart of a slow mode is a pair of codewords that agree on the skeleton. Such a pair can be joined by single-bit flips that never fail many checks, because only the checks that straddle the moving band of one cell can fail. Throughout this section the code is as in Definition~\ref{def:code}, $b=\max\{1,\lceil r\rceil\}$, and $\Sk$ and the cells are those of Lemma~\ref{lem:partition} on the $D$-dimensional torus (with $j=D$).
+
+\begin{lemma}[A sweep below the barrier]\label{lem:sweepcode}
+If $x,y\in\mathcal C$ agree on $\Sk$, then $e(x,y)\le6b\Delta\ell^{D-1}$. More precisely, the path that treats the cells one at a time and, within the current cell, replaces the letters of $x$ by those of $y$ in sweep order, skipping letters that agree, never fails more than $6b\Delta\ell^{D-1}$ checks.
+\end{lemma}
+
+\begin{proof}
+Every step of the path flips one bit. Let $z$ be a word on the path, let $c$ be the current cell, and let $P$ be the set of its sites already treated, a prefix of the sweep order. The support $A$ of a check has $\diam A\le r\le b$, so it meets at most one cell (Lemma~\ref{lem:partition}). On $\Sk$ the word $z$ agrees with both $x$ and $y$. If $A$ meets no cell, or a cell already treated, then $z_A=y_A$; if it meets a cell not yet treated, then $z_A=x_A$; in both cases the check passes, since $x$ and $y$ are codewords. If $A$ meets $c$ and $A\cap c\subseteq P$, then $z_A=y_A$, and if $A\cap c\subseteq c\setminus P$, then $z_A=x_A$. Every other check meets both $P$ and $c\setminus P$, hence meets the set $U_P$ of Lemma~\ref{lem:band}, of at most $6b\ell^{D-1}$ sites, each in at most $\Delta$ listed checks.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Let $p=D-1$. If $E=0$ there is nothing to prove. Let $E>0$ and $x_0=(E/(12b\Delta))^{1/p}$. If $x_0<1$, then $E/\Delta<12b$ and $k\le n$ give $k(E/\Delta)^{1/p}\le(12b)^{1/p}n$. If $x_0\ge1$, let $\ell=\lfloor x_0\rfloor$, so that $\ell\ge x_0/2$ and $6b\Delta\ell^p\le E/2<E$. By Lemma~\ref{lem:sweepcode}, two distinct codewords that agree on $\Sk$ would have barrier less than $E$; so the restriction of codewords to $\Sk$ is injective, and $k\le|\Sk|\le2Dbn/\ell\le4Dbn/x_0=4Db(12b)^{1/p}\,n\,(E/\Delta)^{-1/p}$ by Lemma~\ref{lem:partition}.
+\end{proof}
+
+The proof shows more: any set of codewords whose pairwise barriers all exceed $6b\Delta\ell^{D-1}$ has at most $2^{|\Sk|}$ elements, and every fibre of the restriction to $\Sk$ lies in one connected component of the words that fail at most $6b\Delta\ell^{D-1}$ checks. It also gives $E\le6b\Delta n/L$ for every code with $|\mathcal C|\ge2$, by sweeping the whole torus along a longest side $L$ with $\Sk=\emptyset$. Appendix~\ref{app:programs} checks Lemma~\ref{lem:sweepcode} by computing all pairwise barriers exactly on small local codes.
+
+\begin{remark}[Bounded incidence is necessary]\label{rem:repeated}
+On an even-sided torus, pair the sites into adjacent pairs and list the equality check of each pair $M_0$ times. Then $k=n/2$, every path between distinct codewords makes some pair unequal at some step, and changing one pair by two flips reaches height $M_0$; so $E=M_0$. Without $\Delta$, the left side of Theorem~\ref{thm:D} would grow without bound at fixed $n$ and $k$. Here $\Delta=M_0$, and Theorem~\ref{thm:D} holds with the correct dependence on $\Delta$.
+\end{remark}
+
+\begin{remark}[Presentations with distinct checks]\label{rem:distinct}
+If no check is listed twice, $\Delta$ is bounded in terms of $r$ and $D$ alone. A support of diameter at most $b$ that contains a site lies in the box of side $2b+1$ around it, which has $m=(2b+1)^D$ sites, so there are at most $2^{m-1}$ such supports and at most $2^{2^m}$ predicates on each. For distinct parity checks, at most one check sits on each support, so $\Delta\le2^{m-1}$. In these presentations Theorem~\ref{thm:D} gives $k\,E^{1/(D-1)}=O_{r,D}(n)$.
+\end{remark}
+
+\begin{remark}[Linear codes and the barrier of Lin, Wills and Hsieh]\label{rem:lwh}
+For a linear code $\mathcal C=\ker H$ over $\mathbb F_2$, with $F(x)=|Hx|$, translation by a codeword preserves $F$ and maps single-flip paths to single-flip paths. Hence $e(x,y)=e(0,x+y)$ for codewords, and $E$ is the least barrier from $0$ to a nonzero codeword, as in \cite[Section~2.2, Eq.~(3)]{lwh}. The codes of \cite[Theorem~1.4]{lwh} have bounded check weight and degree, $k=\Omega(n^{(D-1)/D})$ and $E=\Omega(n^{(D-1)/D})$, so $kE^{1/(D-1)}=\Omega(n)$; those of \cite[Corollary~1.6]{lwh} have $k=\Omega(n^\tau)$ and $E=\Omega((n/k)^{D-1})$, for $(D-1)/D\le\tau\le1$, and Theorem~\ref{thm:D} gives the matching $E=O((n/k)^{D-1})$. Their bits are placed at bounded density on the lattice \cite[Section~6]{lwh}, which Remark~\ref{rem:embedded} covers. The fractal codes of Yoshida have energy barrier of order $\log L$ \cite[Section~1.4]{lwh}, and so lie far below the bound.
+\end{remark}
+
+\begin{remark}[Bits at bounded density]\label{rem:embedded}
+If the bits sit on a finite subset of $\Z^D$ with at most $g$ bits at each lattice site, Theorem~\ref{thm:D} holds with $g\Delta$ in place of $\Delta$, where $n$ counts bits and no wrap-around checks are added: enclose the set in a periodic box with a margin wider than $r$, and translate the partition at random as in the proof of Theorem~\ref{thm:A}(v), which gives $|\Sk|\le2Dbn/\ell$ bits, while a sweep band contains at most $6bg\ell^{D-1}$ bits.
+\end{remark}
+
+\begin{remark}[The minimum over pairs is needed]\label{rem:pairs}
+For nonlinear codes the barrier must be the least over pairs of distinct codewords; the barrier out of one chosen codeword does not obey Theorem~\ref{thm:D}. On a torus of side $2L$ with $L\ge4$ even, put a flag bit and a data bit in each of the $L^D$ blocks of side two, and fix the other bits to zero by one-bit checks. Add the equality checks between flags of neighbouring blocks and, in each block, the check ``if the flag is zero then the data bit is zero''. Range and incidence are bounded. The codewords are the zero word and the $2^{L^D}$ words with all flags one and free data, so $k\ge L^D$, and two of the latter that differ in one data bit have barrier zero. On any path from the zero word to another codeword, the set $U$ of blocks whose flag is one has $L^D/2$ elements at some step. For a uniformly random translation $t$ of the coarse torus of blocks, $\E|U\triangle(U+t)|=L^D/2$; writing $t$ as at most $L$ unit steps along each axis gives $|U\triangle(U+t)|\le L\sum_{i=1}^D|U\triangle(U+e_i)|$, and the last sum counts the failed flag equalities. So at least $L^{D-1}/2$ checks fail, while $k\,(L^{D-1}/2)^{1/(D-1)}$ is of order $n^{1+1/D}$.
+\end{remark}
